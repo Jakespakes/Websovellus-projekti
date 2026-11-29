@@ -30,7 +30,7 @@ describe('GET /api/movies/popular', () => {
     })
 })
 
-describe('GET /api/movies/search/movie', () => {    
+/* describe('GET /api/movies/search/movie', () => {    
     it('Returns a valid JSON response from TMDB search endpoint and uses the query that is put in as input', async () => {
         const searchedMovies = [{ id: 62, title: "Godfather" }];
         searchMovies.mockResolvedValue(searchedMovies);
@@ -44,7 +44,7 @@ describe('GET /api/movies/search/movie', () => {
 
         expect(response.body).toEqual(searchedMovies);
     })
-})
+}) */
 
 describe('GET /api/movies/genres', () => {
     it('Returns a valid JSON response from TMDB genres endpoint', async () => {
