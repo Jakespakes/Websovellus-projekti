@@ -26,23 +26,9 @@
 
 .searched-movies-list,
 .searched-person-list {
-    margin-top: 0.5rem;
+    margin-top: 6rem;
 }
 
-@media (max-width: 768px) {
-
-    .searched-movies-list,
-    .searched-person-list {
-        margin-top: 1rem;
-    }
-
-    .movieList {
-        margin: 1rem 0;
-        padding: 0;
-    }
-
-    .movieList h1 {
-        font-size: 1.5rem;
-    }
-
+.profilepage-error {
+    padding-top: 12rem;
 }
