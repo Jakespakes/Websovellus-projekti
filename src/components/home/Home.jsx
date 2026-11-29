@@ -86,7 +86,7 @@ export default function Home({ searchQuery, user, showProfile }) {
   if (loading) return <main><h1>Ladataan tietoja...</h1></main>
 
   return (
-    <Container fluid>
+    <div>
 
       {error ? (
         <p className="message error" role="alert">
@@ -131,6 +131,6 @@ export default function Home({ searchQuery, user, showProfile }) {
         )
       }
 
-    </Container>
+    </div>
   )
 }

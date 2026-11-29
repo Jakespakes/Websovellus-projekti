@@ -3,7 +3,7 @@
   width: 10rem;
   height: calc(100vh - 70px);
   left: 0;
-  top: 5rem;
+  top: 5.3rem;
   background-color: #140527;
 
   transition: width 0.3s ease;
@@ -19,12 +19,14 @@
   pointer-events: none;
 
   transition: opacity 0.2s ease;
-} 
+}
+
 /*Mobile sidebar*/
 .mobile-SideBar.offcanvas {
   --bs-offcanvas-width: 55vw;
   background-color: #140527;
 }
+
 /*Hover settings*/
 .SideBar:hover {
   width: 15rem;
@@ -33,10 +35,34 @@
 }
 
 .SideBar:not(:hover) {
-  width: 10rem;
+  width: 7rem;
 }
 
 .SideBar:hover .sidebar-card {
   opacity: 1;
   pointer-events: auto;
+}
+
+.mobile-footer {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    .mobile-footer {
+
+        display: flex;
+
+        position: fixed;
+
+        bottom: 0;
+        left: 0;
+
+        width: 100%;
+
+        z-index: 9999;
+
+        background-color: #23094c;
+    }
+
 }

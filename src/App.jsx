@@ -69,8 +69,8 @@ function App() {
     </Row>
 
     <Row>
-
-      <Col xs={12} md={3} lg={2}>
+      
+      <Col>
         <SideBar
           onLoginClick={() => openLogin('login')}
           onRegisterClick={() => openLogin('register')}
@@ -81,7 +81,7 @@ function App() {
           isOpen={mobileSidebarOpen}
           onClose={() => setMobileSidebarOpen(false)}
         />
-      </Col>
+      </Col> 
 
       <main className="content">
         <Routes>
