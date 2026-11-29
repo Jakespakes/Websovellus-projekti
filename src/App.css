@@ -4,6 +4,7 @@
   margin: 0;
   padding: 0;
 }
+
 /*Used to change how main part of the window works, sets limits to where header, footer and sidebar are */
 /*.layout {
   display: grid;
@@ -35,13 +36,28 @@ header {
 }
 
 .success-notification {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 15px 20px;
-    background-color: #d4edda;
-    color: #155724;
-    border: 1px solid #c3e6cb;
-    border-radius: 8px;
-    z-index: 1000;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 20px;
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  border-radius: 8px;
+  z-index: 1000;
+}
+
+@media (max-width: 768px) {
+
+  .content-row {
+    margin: 0;
+  }
+
+  .success-notification {
+    right: 10px;
+    left: 10px;
+
+    width: auto;
+  }
+
 }

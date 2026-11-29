@@ -8,6 +8,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    position: sticky;
+    bottom: 0;
 }
 
 .movie-footer {
@@ -20,4 +22,23 @@
 
 .movie-footer .container {
     background: transparent !important;
+}
+
+@media (max-width: 768px) {
+
+    .BS-Footer {
+
+        min-height: 5rem;
+
+        padding-bottom: 4rem;
+    }
+
+    .movie-footer h3 {
+        font-size: 1rem;
+    }
+
+    .movie-footer p {
+        font-size: 0.8rem;
+    }
+
 }

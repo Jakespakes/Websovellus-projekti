@@ -10,6 +10,7 @@
     padding: 0.5rem;
     margin-left: -15rem;
 
+
 }
 
 @media (max-width: 768px) {
@@ -26,7 +27,8 @@
 
         background: linear-gradient(90deg,
             #3b175f 0%,
-            #2d406c 100%);
+            #2d406c 100%,
+            #3b175f 0%,);
 
         flex-direction: column;
         display: flex;
@@ -37,7 +39,6 @@
 
         width: 18rem;
         max-width: 100%;
-
         display: block;
         margin: 0 auto;
     }
@@ -45,11 +46,16 @@
     .movie-details {
         text-align: left;
     }
+
+    .searched-movies-list,
+    .searched-person-list {
+        margin-top: 1rem;
+    }
 }
 
 .moviecard>div {
     flex-shrink: 0;
-    width: 500px;
+    width: 325px;
 
 
     border: 2px solid rgb(2, 2, 2);

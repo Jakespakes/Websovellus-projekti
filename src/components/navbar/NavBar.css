@@ -17,7 +17,7 @@
 }
 
 .movie-NavBar .navbar-brand {
-  padding-left: 2.5rem;
+  padding: 1.5rem;
 }
 
 
@@ -41,39 +41,12 @@
   background-color: #555;
 }
 
-.search-Form {
+.search-content {
   flex-grow: 1;
   max-width: 50rem;
   min-width: 20rem;
 }
 
-@media (max-width: 768px) {
 
-  .search-Form {
-    width: 50%;
-    flex-wrap: wrap;
-  }
 
-  .search-Form input {
-    width: 50%;
-    max-width: 100%;
-  }
 
-  .navbar .d-flex {
-    flex-wrap: wrap;
-  }
-    .movie-card {
-        width: calc(100vw - 2rem);
-        max-width: none;
-    }
-
-    .movie-card img {
-        width: 100%;
-        height: auto;
-    }
-
-}
-
-.form-control {
-  width: 75%;
-}
