@@ -2,12 +2,13 @@ import { useParams } from 'react-router-dom'
 import './GroupSite.css'
 import { useState, useEffect } from 'react'
 
-function GroupSite() {
+function GroupSite({ user }) {
     // Get the group ID from the URL.
     const { groupID } = useParams()
 
     const [group, setGroup] = useState(null)
     const [members, setMembers] = useState([])
+    const isMember = members.some(member => member.id === user?.id)
     const [activeSection, setActiveSection] = useState('home')
     const [movieLists, setMovieLists] = useState([])
 
@@ -181,7 +182,7 @@ function GroupSite() {
             const errorData = await response.json().catch(() => ({}))
 
             const errorMessage =
-                typeof errorData.error === 'string'
+                typeof errorData.error === 'string '
                     ? errorData.error
                     : errorData.error?.message || errorData.message || `List creation failed (HTTP ${response.status})`
             throw new Error(errorMessage)
@@ -352,14 +353,18 @@ function GroupSite() {
             <p>Ryhmän ID: {groupID}</p>
 
             {/* Button for join requests*/}
-            <button
-                onClick={handleSendJoinRequest}
-                disabled={sendingJoinRequest}
-            >
-                {sendingJoinRequest ? 'Lähetetään...' : 'Pyydä Liittymistä ryhmään'}
-            </button>
-            {joinRequestFeedback && (
-                <p>{joinRequestFeedback}</p>
+            {!isMember && (
+                <>
+                    <button
+                        onClick={handleSendJoinRequest}
+                        disabled={sendingJoinRequest}
+                    >
+                        {sendingJoinRequest ? 'Lähetetään...' : 'Pyydä Liittymistä ryhmään'}
+                    </button>
+                    {joinRequestFeedback && (
+                    <p>{joinRequestFeedback}</p>
+                    )}
+                </>
             )}
          </section>
 
