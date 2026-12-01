@@ -9,6 +9,20 @@ const [rating, setRating] = useState(0)
 const [madeReview, setmadeReview] = useState(false)
 const { user, loading } = useAuth()
 
+UseEffect(() => {
+
+    const FetchReview = async() => { 
+    try{
+    
+        await axios.get("/api/review/user/:id",{
+        //User_Id, Movie_ID
+    })
+    }catch(error){
+        console.error("Couldn't fetch review", error)
+    }}
+    FetchReview()
+}, [])
+
 const handleSubmit = async () => {
     if (rating === 0 || comment.trim() === ""){
         return
@@ -77,9 +91,8 @@ if (madeReview){
                 Tallenna arvostelu
             </button>
         </div>
-       {/* TODO: Tee conditional formatting että kun "Tallena Arvostelu" painetaan niin tilalle tulee "Kiitos arvostelusta!"*/}
+      
     </div>
   )} 
 
 }
-// menehän töihin
