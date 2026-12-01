@@ -1,6 +1,6 @@
 .SideBar {
   position: fixed;
-  width: 10rem;
+  width: 7rem;
   height: calc(100vh - 70px);
   left: 0;
   top: 5.3rem;
@@ -29,7 +29,7 @@
 
 /*Hover settings*/
 .SideBar:hover {
-  width: 15rem;
+  width: 15.2rem;
   background-color: #23094c;
 
 }
@@ -63,6 +63,11 @@
         z-index: 9999;
 
         background-color: #23094c;
+    }
+    
+    .sidebar-card {
+        opacity: 1;
+        display: auto;
     }
 
 }

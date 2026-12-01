@@ -25,7 +25,7 @@ export default function NavBar({
   return (
     <BsNavbar
       variant="dark"
-      expand="lg"
+      expand="md"
       fixed="top"
       className="movie-NavBar"
     >
@@ -38,9 +38,8 @@ export default function NavBar({
 
 
 
-        <BsNavbar.Toggle aria-controls="navbar-content" />
-
         <div className="navbar-content d-flex align-items-center w-100">
+        
 
           <form
             className="search-content d-flex gap-2 align-items-center flex-wrap flex-grow-1"
@@ -85,7 +84,6 @@ export default function NavBar({
           </Nav>
 
         </div>
-
       </Container>
     </BsNavbar>
   );

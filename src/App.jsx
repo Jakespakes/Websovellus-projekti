@@ -54,103 +54,102 @@ function App() {
   };
 
   return (
-  <Container fluid="xl" className="d-flex flex-column min-vh-100">
+    <div className="outer-container">
+      <Container  fluid="xl" className="app-content d-flex flex-column min-vh-100">
 
-    <Row>
-      <Col>
-        <Navbar
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
-          onLoginClick={() => openLogin('login')}
-          user={user}
-          onLogout={handleLogout}
-          setShowProfile={setShowProfile}
-        />
-      </Col>
-    </Row>
+        <Row>
+          <Col>
+            <Navbar
+              searchQuery={searchQuery}
+              setSearchQuery={setSearchQuery}
+              onLoginClick={() => openLogin('login')}
+              user={user}
+              onLogout={handleLogout}
+              setShowProfile={setShowProfile}
+            />
+          </Col>
+        </Row>
 
-    <Row>
-      
-      <Col>
-        <SideBar
-          onLoginClick={() => openLogin('login')}
-          onRegisterClick={() => openLogin('register')}
-          onCreateGroupClick={() => setShowGroupCreation(true)}
-          user={user}
-          onLogout={handleLogout}
-          refreshTrigger={groupsRefreshTrigger}
-          isOpen={mobileSidebarOpen}
-          onClose={() => setMobileSidebarOpen(false)}
-        />
-      </Col> 
+        <Row>
 
-      <main className="content">
-        <Routes>
-          {/* Homepage */}
-          <Route
-            path="/"
-            element={
-              <Home
-                searchQuery={searchQuery}
-                user={user}
-                showProfile={showProfile}
+          <Col>
+            <SideBar
+              onLoginClick={() => openLogin('login')}
+              onRegisterClick={() => openLogin('register')}
+              onCreateGroupClick={() => setShowGroupCreation(true)}
+              user={user}
+              onLogout={handleLogout}
+              refreshTrigger={groupsRefreshTrigger}
+              isOpen={mobileSidebarOpen}
+              onClose={() => setMobileSidebarOpen(false)}
+            />
+          </Col>
+
+          <main className="content">
+            <Routes>
+              {/* Homepage */}
+              <Route
+                path="/"
+                element={
+                  <Home
+                    searchQuery={searchQuery}
+                    user={user}
+                    showProfile={showProfile}
+                  />
+                }
               />
-            }
+              {/* Reusable route for groups */}
+              <Route
+                path="/groups/:groupID"
+                element={<GroupSite user={user} />}
+              />
+            </Routes>
+          </main>
+        </Row>
+
+
+
+        {groupSuccessMessage && (
+          <div className="success-notification">
+            {groupSuccessMessage}
+          </div>
+        )}
+
+        {showLogin && (
+          <Login
+            onClose={() => setShowLogin(false)}
+            onLogin={handleLogin}
+            initialMode={loginMode}
           />
-          {/* Reusable route for groups */}
-          <Route
-            path="/groups/:groupID"
-            element={<GroupSite user={user}/>}
+        )}
+
+        {showGroupCreation && (
+          <GroupCreation
+            onClose={() => setShowGroupCreation(false)}
+            onSuccess={(groupName) => {
+              setShowGroupCreation(false);
+              setGroupsRefreshTrigger(prev => prev + 1);
+              setGroupSuccessMessage(
+                `Ryhmä "${groupName}" luotu onnistuneesti!`
+              );
+
+              setTimeout(() => {
+                setGroupSuccessMessage('');
+              }, 5000);
+            }}
           />
-        </Routes>
-      </main>
-    </Row>
+        )}
+      </Container>
 
-    <Row className="mt-auto">
-      <Col>
-        <Footer/>
-      </Col>
-    </Row>
-
-    {groupSuccessMessage && (
-      <div className="success-notification">
-        {groupSuccessMessage}
-      </div>
-    )}
-
-    {showLogin && (
-      <Login
-        onClose={() => setShowLogin(false)}
-        onLogin={handleLogin}
-        initialMode={loginMode}
+      <MobileFooter
+        onMenuClick={() =>
+          setMobileSidebarOpen(!mobileSidebarOpen)
+        }
       />
-    )}
+      <Footer />
+      <div />
 
-    {showGroupCreation && (
-      <GroupCreation
-        onClose={() => setShowGroupCreation(false)}
-        onSuccess={(groupName) => {
-          setShowGroupCreation(false);
-          setGroupsRefreshTrigger(prev => prev + 1);
-          setGroupSuccessMessage(
-            `Ryhmä "${groupName}" luotu onnistuneesti!`
-          );
-
-          setTimeout(() => {
-            setGroupSuccessMessage('');
-          }, 5000);
-        }}
-      />
-    )}
-
-    <MobileFooter
-      onMenuClick={() =>
-        setMobileSidebarOpen(!mobileSidebarOpen)
-      }
-    />
-
-  </Container>
-)
+    </div>)
 }
 
-export default App
+      export default App
