@@ -22,6 +22,7 @@ function App() {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [user, setUser] = useState(null);
   const [loginMode, setLoginMode] = useState('login');
+  const [showProfile, setShowProfile] = useState(false);
 
   const openLogin = (mode = 'login') => {
     setLoginMode(mode);
@@ -53,7 +54,7 @@ function App() {
   };
 
   return (
-  <Container fluid="xl">
+  <Container fluid="xl" className="d-flex flex-column min-vh-100">
 
     <Row>
       <Col>
@@ -63,6 +64,7 @@ function App() {
           onLoginClick={() => openLogin('login')}
           user={user}
           onLogout={handleLogout}
+          setShowProfile={setShowProfile}
         />
       </Col>
     </Row>
@@ -90,21 +92,21 @@ function App() {
             element={
               <Home
                 searchQuery={searchQuery}
+                user={user}
+                showProfile={showProfile}
               />
             }
           />
           {/* Reusable route for groups */}
           <Route
             path="/groups/:groupID"
-            element={<GroupSite />}
+            element={<GroupSite user={user}/>}
           />
         </Routes>
       </main>
-
-
     </Row>
 
-    <Row>
+    <Row className="mt-auto">
       <Col>
         <Footer/>
       </Col>
