@@ -81,9 +81,14 @@ export default function Home({ searchQuery, user, showProfile }) {
 
   const movies = searchedAnything.filter(item => item.media_type === "movie");
   const people = searchedAnything.filter(item => item.media_type === "person");
-  /* const series = searchedAnything.filter(item => item.media_type === "tv"); */
 
-  if (loading) return <main><h1>Ladataan tietoja...</h1></main>
+  if (showProfile) {
+    return user
+      ? <Profilepage user={user} />
+      : <p className="profilepage-error">Käyttäjätietoja ei voitu ladata</p>;
+  }
+
+  if (loading) return <main><h1>Ladataan tietoja...</h1></main>;
 
   return (
     <div>
@@ -94,7 +99,7 @@ export default function Home({ searchQuery, user, showProfile }) {
         </p>
       ) : null}
 
-      {showMovies && !showProfile && (
+      {showMovies && (
         <>
           <div className="searched-person-list">
             <Personcard
@@ -118,19 +123,6 @@ export default function Home({ searchQuery, user, showProfile }) {
           </div>
         </>
       )}
-      
-      {showProfile && 
-        user ? ( 
-          <Profilepage 
-            user={user}
-          />
-        ) : (
-          <p className="profilepage-error">
-            Käyttäjätietoja ei voitu ladata
-          </p>
-        )
-      }
-
     </div>
   )
 }
