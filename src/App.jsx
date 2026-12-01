@@ -101,7 +101,7 @@ function App() {
           {/* Reusable route for groups */}
           <Route
             path="/groups/:groupID"
-            element={<GroupSite />}
+            element={<GroupSite user={user}/>}
           />
         </Routes>
       </main>

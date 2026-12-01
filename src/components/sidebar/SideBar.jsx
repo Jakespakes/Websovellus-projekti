@@ -5,6 +5,7 @@ import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import ListGroup from "react-bootstrap/ListGroup";
 import Offcanvas from "react-bootstrap/Offcanvas";
+import { useNavigate } from "react-router-dom";
 
 export default function SideBar({
     onLoginClick,
@@ -17,6 +18,7 @@ export default function SideBar({
 }) {
 
     const [groups, setGroups] = useState([]);
+    const navigate = useNavigate();
 
     const isLoggedIn = false;
 
@@ -107,7 +109,11 @@ export default function SideBar({
 
                             {groups.length > 0 ? (
                                 groups.map((group) => (
-                                    <ListGroup.Item key={group.id}>
+                                    <ListGroup.Item
+                                        key={group.id}
+                                        action
+                                        onClick={() => navigate(`/groups/${group.id}`)}>
+
                                         {group.name}
                                     </ListGroup.Item>
                                 ))
@@ -200,7 +206,11 @@ export default function SideBar({
 
                                 {groups.length > 0 ? (
                                     groups.map((group) => (
-                                        <ListGroup.Item key={group.id}>
+                                        <ListGroup.Item
+                                            key={group.id}
+                                            action
+                                            onClick={() => navigate(`/groups/${group.id}`)}>
+                                                
                                             {group.name}
                                         </ListGroup.Item>
                                     ))
