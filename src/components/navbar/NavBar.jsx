@@ -19,7 +19,7 @@ export default function NavBar({
   };
 
   function toggleVisibility() {
-      setShowProfile((currentlyVisible) => !currentlyVisible);
+    setShowProfile((currentlyVisible) => !currentlyVisible);
   } 
 
   return (

@@ -6,9 +6,9 @@ body {
 
   background: linear-gradient(
     to bottom right,
-    #13093a 0%,
-    #091128 50%,
-    #13093a 100%
+    #13093a 15%,
+    #3b175f 25%,
+    #13093a 50%
   );
 }
 #root {
