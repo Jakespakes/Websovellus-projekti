@@ -14,6 +14,7 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
+    const [visible, setVisible] = useState(false);
 
     // API states
     const [message, setMessage] = useState('');
@@ -140,14 +141,27 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
 
                     <div className="form-group">
                         <label htmlFor="password">Salasana</label>
-                        <input
-                            type="password"
-                            id="password"
-                            placeholder="Salasana"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                        />
+                        <div className="password-input-wrapper">
+                            <input
+                                type={visible ? "text" : "password"}
+                                id="password"
+                                placeholder="Salasana"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                            />
+                            <button
+                                className="password-toggle"
+                                type="button"
+                                aria-label={visible ? "Piilota salasana" : "Näytä salasana"}
+                                onClick={() => setVisible((current) => !current)}
+                            >
+                                {visible
+                                    ? <img src="./visibility_off.svg" alt="Piilota" />
+                                    : <img src="./visibility_on.svg" alt="Näytä" />
+                                }
+                            </button>
+                        </div>
                     </div>
 
                     {isRegistering && (

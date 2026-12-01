@@ -5,7 +5,7 @@ export default function Movielist({ movieId }) {
     const [open, setOpen] = useState(false);
     const [movieList, setMovieList] = useState([]);
     const [selectedListId, setSelectedListId] = useState(0);
-    
+
     const [response, setResponse] = useState("");
     const [showCreateForm, setShowCreateForm] = useState(false);
     const [listsLoaded, setListsLoaded] = useState(false);

@@ -49,7 +49,7 @@ function App() {
       }
 
       setUser(null);
-
+      window.location.reload(true);
     } catch (error) {
       console.error('Logout error:', error);
     }
