@@ -1,11 +1,13 @@
 import React from 'react'
 import axios from 'axios'
 import {useState} from 'react'
+import { useAuth } from '../../Authprovider/Authprovider'
+
 export default function Moviereview({movie_id, onSubmit}) {
 const [comment, setComment] = useState("")
 const [rating, setRating] = useState(0)
 const [madeReview, setmadeReview] = useState(false)
-
+const { user, loading } = useAuth()
 
 const handleSubmit = async () => {
     if (rating === 0 || comment.trim() === ""){
@@ -35,6 +37,14 @@ const handleSubmit = async () => {
     })
     }
 } 
+if (loading) {
+    return <p>Tarkistetaan kirjautumistietoja...</p>
+}
+
+if (!user) {
+    return <p>Kirjaudu sisään jättääksesi arvostelun.</p>
+}
+
 if (madeReview){
     return(
         <h3> Kiitos arvostelusta! </h3>

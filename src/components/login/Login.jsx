@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import './Login.css';
+import { useAuth } from '../Authprovider/Authprovider';
 
 function Login({ onClose, onLogin, initialMode = 'login' }) {
     const [isRegistering, setIsRegistering] = useState(
         initialMode === 'register'
     );
+
+    const { login } = useAuth();
 
 // Form states
     const [username, setUsername] = useState('');
@@ -19,7 +22,7 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
     //Reset form when toggling mode
     const toggleMode = () => {
         setIsRegistering(!isRegistering);
-        setMessage('');
+        /* setMessage(''); */
         setUsername('');
         setEmail('');
         setPassword('');
@@ -29,7 +32,7 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        setMessage('');
+        /* setMessage(''); */
 
         // Password confirmation
         if (isRegistering && password !== confirmPassword) 
@@ -50,7 +53,9 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
                 ? { username, email, password }
                 : { email, password };
 
-            const response = await fetch(
+            const response = await login(email, password);
+            
+            /* const response = await fetch(
                 `/api/auth${endpoint}`,
                 {
                     method: 'POST',
@@ -60,22 +65,22 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
                     credentials: 'include',
                     body: JSON.stringify(body)
                 }
-            )
+            ) */
 
-            const data = await response.json();
+/*             const data = await response.json();
 
             if (!response.ok) {
                 throw new Error(data.message || 'Jotain meni pieleen.');
-            }
+            } */
 
-            setMessage(data.message || 'Success!');
+            /* setMessage(response.message || 'Toimii!'); */
 
             if (!isRegistering) {
-                if (!data.user) {
+                if (!response.user) {
                     throw new Error('Emme löytäneet käyttäjää näillä tunnuksilla.');
                 }
                 // Login successful.
-                onLogin(data.user);
+                onLogin(response.user);
             }
             else {
                 // Clear password fields after successfull registration

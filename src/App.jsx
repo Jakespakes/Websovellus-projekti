@@ -13,6 +13,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import Container from 'react-bootstrap/Container'
 import Row from 'react-bootstrap/Row'
 import Col from 'react-bootstrap/Col'
+import { AuthProvider } from './components/Authprovider/Authprovider'
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -56,7 +57,7 @@ function App() {
 
   return (
   <Container fluid="xl" className="d-flex flex-column min-vh-100">
-
+    <AuthProvider>
     <Row>
       <Col>
         <Navbar
@@ -149,7 +150,7 @@ function App() {
         setMobileSidebarOpen(!mobileSidebarOpen)
       }
     />
-
+  </AuthProvider>
   </Container>
 )
 }
