@@ -1,4 +1,4 @@
-import { getReview, createReviewRecord, deleteReviewById, updateReviewById } from "../services/reviewService.js";
+import { getReview, createReviewRecord, deleteReviewById, updateReviewById, getUserReview } from "../services/reviewService.js";
 
 export async function findReview(req, res, next) {
     try {
@@ -44,5 +44,19 @@ export async function updateReview(req, res) {
             message: "Updating review failed",
             error: error.message
         })
+    }
+}
+
+export async function findUserReview(req, res, next) {
+    try {
+        const movieID = req.params.id;
+        const userID = req.user.id;
+
+        const result = await getUserReview(movieID, userID);
+
+        res.status(200).json(result);
+    } 
+    catch(error) {
+        next(error);
     }
 }

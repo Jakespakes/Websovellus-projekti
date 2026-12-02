@@ -1,4 +1,4 @@
-import { findReviewById, createReviewQuery, deleteReviewQuery, updateReviewQuery } from "../models/reviewModel.js";
+import { findReviewById, createReviewQuery, deleteReviewQuery, updateReviewQuery, findReviewByMovieAndUser } from "../models/reviewModel.js";
 
 // Haetaan kannasta arvostelu id:n perusteella
 export async function getReview(id) {
@@ -23,4 +23,10 @@ export async function deleteReviewById(id) {
 export async function updateReviewById(rating, comment, id, userId) {
     const updatedReview = await updateReviewQuery(rating, comment, id, userId);
     return updatedReview;
+}
+
+// Etsii arvionnin käyttäen movieID ja userID.
+export async function getUserReview(movieID, userID) {
+    const review = await findReviewByMovieAndUser(movieID, userID);
+    return review;
 }
