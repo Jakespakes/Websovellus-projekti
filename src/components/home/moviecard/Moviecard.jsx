@@ -6,24 +6,15 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Card from 'react-bootstrap/Card';
 import Badge from 'react-bootstrap/Badge';
+import useMovieCredits from "../../../hooks/useMovieCredits.js";
 
 export default function Moviecard({ data, genres }) {
-    const [selectedMovie, setSelectedMovie] = useState(null);
+    const [selectedMovieId, setSelectedMovieId] = useState(null);
+    const { credits, error: creditsError } = useMovieCredits(selectedMovieId);
 
     const genreNamesById = Object.fromEntries(
         genres.map(({ id, name }) => [id, name])
     );
-
-    const handleMovieClick = async (id) => {
-        console.log(id)
-        try {
-            const response = await axios.get(`/api/movies/${id}/credits`)
-            setSelectedMovie(response.data);
-            console.log(response.data);
-        } catch (err) {
-            console.log("Elokuvien hakeminen ei onnistunut")
-        }
-    }
 
     return (
         <>
@@ -37,7 +28,7 @@ export default function Moviecard({ data, genres }) {
                                 {movie.poster_path ? (
                                     <Card.Img
                                         src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
-                                        onClick={() => handleMovieClick(movie.id)}
+                                        onClick={() => setSelectedMovieId(movie.id)}
                                         title={`${movie.title} juliste`}
                                     />
                                 ) : (
@@ -52,7 +43,7 @@ export default function Moviecard({ data, genres }) {
 
                                     <Card.Title
                                         className="movie-title"
-                                        onClick={() => handleMovieClick(movie.id)}
+                                        onClick={() => setSelectedMovieId(movie.id)}
                                     >
                                         {movie.title}
                                     </Card.Title>
@@ -78,11 +69,17 @@ export default function Moviecard({ data, genres }) {
                 ))}
             </section>
 
-            {selectedMovie && (
+            {selectedMovieId !== null && credits && (
                 <Moviemodal
-                    movie={selectedMovie}
-                    onClose={() => setSelectedMovie(null)} 
+                    movie={credits}
+                    onClose={() => setSelectedMovieId(null)} 
                 />
+            )}
+
+            {creditsError && (
+                <p>
+                    Elokuvien tietojen lataaminen epäonnistui: {creditsError.message}
+                </p>
             )}
         </>
     );
