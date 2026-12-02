@@ -4,10 +4,9 @@ import {issueCookie, clearCookie} from '../services/jwtService.js';
 
 export async function register(req, res, next) {
   try {
-    const { username, email, password } = req.body;
-    await createUser(username, email, password);
+    const user = await createUser(req.body.username, req.body.email, req.body.password);
 
-    res.status(201).json({message: 'Käyttäjä luotu'});
+    res.status(201).json({message: 'Käyttäjä luotu', user});
   } catch (error) {
     next(error);
   }

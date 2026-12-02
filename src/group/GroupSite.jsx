@@ -9,6 +9,7 @@ function GroupSite({ user }) {
     const [group, setGroup] = useState(null)
     const [members, setMembers] = useState([])
     const isMember = members.some(member => member.id === user?.id)
+    const isAdmin = members.some(member => member.id === user?.id && member.role === 'admin')
     const [activeSection, setActiveSection] = useState('home')
     const [movieLists, setMovieLists] = useState([])
 
@@ -212,7 +213,25 @@ function GroupSite({ user }) {
         }
     }
 
+    async function handleDeleteList(listID) {
 
+        try {
+            const response = await fetch(`/api/lists/${listID}`, {
+                method: 'DELETE',
+                credentials: 'include'
+            })
+            if (!response.ok) {
+                throw new Error('Elokuvalistan poistaminen epäonnistui')
+            }
+
+            setMovieLists(prevLists =>
+                prevLists.filter(list => list.id !== listID)
+            )
+        }
+        catch (error) {
+            console.error('Error deleting movie list:', error)
+        }
+    }
 
 
     // Saves the updated group information to the backend.
@@ -396,10 +415,16 @@ function GroupSite({ user }) {
 
             {/* Group homepage – individual movie reviews */}
             {activeSection === 'home' && (
-                <section>
-                    <h2>Elokuva-arvostelut</h2>
+                <section className="review-section">
+                    <h2 className="review-feed">
+                        Elokuva-arvostelut
+                    </h2>
 
-                    <p>Ryhmän jäsenten elokuva-arvostelut tulevat tähän.</p>
+                    <div className="review-feed">
+                        <p className="review-empty">
+                            Tämän ryhmän jäsenet eivät ole vielä tehneet arvosteluja.
+                        </p>
+                    </div>
                 </section>
             )}
 
@@ -465,6 +490,14 @@ function GroupSite({ user }) {
                         <li key={list.id}>
                             <h3>{list.name}</h3>
                             <p>{list.description}</p>
+
+                            {/*A button for admins to delete unwanted movielists*/}
+                            {isAdmin && (
+                                <button
+                                onClick={() => handleDeleteList(list.id)}>
+                                    Delete list
+                                </button>
+                            )}
                         </li>
                     ))}
                 </ul>

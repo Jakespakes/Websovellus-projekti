@@ -198,3 +198,5 @@ ON DELETE CASCADE;
 ALTER TABLE join_requests
 ADD CONSTRAINT fk_join_requests_user
 FOREIGN KEY (user_id)
+REFERENCES users(id)
+ON DELETE CASCADE;
