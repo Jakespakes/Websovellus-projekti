@@ -4,6 +4,8 @@ import BsNavbar from "react-bootstrap/Navbar";
 import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Button from "react-bootstrap/Button";
+import { useState } from "react";
+import Offcanvas from "react-bootstrap/Offcanvas";
 
 export default function NavBar({
   searchQuery,
@@ -14,13 +16,16 @@ export default function NavBar({
   setShowProfile
 }) {
 
+
+  const [showMenu, setShowMenu] = useState(false);
+
   const handleSubmit = (e) => {
     e.preventDefault();
   };
 
   function toggleVisibility() {
     setShowProfile((currentlyVisible) => !currentlyVisible);
-  } 
+  }
 
   return (
     <BsNavbar
@@ -39,7 +44,7 @@ export default function NavBar({
 
 
         <div className="navbar-content d-flex align-items-center w-100">
-        
+
 
           <form
             className="search-content d-flex gap-2 align-items-center flex-wrap flex-grow-1"
@@ -73,18 +78,77 @@ export default function NavBar({
 
               </div>
             ) : (
-              <Button
+              <Button className="desktop-login"
                 variant="outline-light"
                 onClick={onLoginClick}
               >
                 Kirjaudu sisään
               </Button>
             )}
-
+            <Button className="menuButton" variant="outline-light" onClick={() => setShowMenu(true)}>
+              Menu
+            </Button>
           </Nav>
 
         </div>
       </Container>
+      <Offcanvas
+        show={showMenu}
+        onHide={() => setShowMenu(false)}
+        placement="end"
+      >
+
+        <Offcanvas.Header closeButton>
+
+          <Offcanvas.Title >
+            Valikko
+          </Offcanvas.Title>
+
+        </Offcanvas.Header>
+
+        <Offcanvas.Body className="Mobile-menu-body">
+
+          {!user ? (
+
+            <>
+
+
+              <Button
+                className="Mobile-login-button"
+                onClick={() => {
+                  setShowMenu(false);
+
+                  setTimeout(() => {
+                    onLoginClick();
+                  }, 300);
+                }}
+              >
+                Kirjaudu sisään
+              </Button>
+
+            </>
+
+          ) : (
+
+            <>
+              <p>
+                Tervetuloa {user.username}
+              </p>
+
+              <Button
+                className="w-100"
+                onClick={onLogout}
+              >
+                Kirjaudu ulos
+              </Button>
+            </>
+
+          )}
+
+        </Offcanvas.Body>
+
+      </Offcanvas>
+
     </BsNavbar>
   );
 }
