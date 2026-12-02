@@ -7,6 +7,10 @@
     }
 }
 
+.profile-page-movie-title {
+    cursor: pointer;
+}
+
 .error-message {
     padding-top: 12rem;
 }
@@ -31,7 +35,7 @@
         height: 9rem;
         border-radius: 1rem;
         border: 2px solid black;
-        object-fit: cover;
+        cursor: pointer;
     }
 
     p {
