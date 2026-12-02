@@ -1,6 +1,6 @@
-import React from 'react'
+
 import axios from 'axios'
-import {useState} from 'react'
+import {useState, useEffect} from 'react'
 import { useAuth } from '../../Authprovider/Authprovider'
 
 export default function Moviereview({movie_id, onSubmit}) {
@@ -8,19 +8,23 @@ const [comment, setComment] = useState("")
 const [rating, setRating] = useState(0)
 const [madeReview, setmadeReview] = useState(false)
 const { user, loading } = useAuth()
+const [oldReview, setoldReview] = useState(null)
 
-UseEffect(() => {
+useEffect(() => {
 
     const FetchReview = async() => { 
     try{
     
-        await axios.get("/api/review/user/:id",{
+        const { data } = await axios.get(`/api/review/user/${movie_id}`)
+            setoldReview(data)
         //User_Id, Movie_ID
-    })
+        //"Kato siitä mun profilepage komponentista se listojen haku
+        //muistaakseni se haki sen user id:n propsina app.jsx:ä" - Jaakko
+    
     }catch(error){
         console.error("Couldn't fetch review", error)
     }}
-    FetchReview()
+    FetchReview();
 }, [])
 
 const handleSubmit = async () => {
@@ -57,6 +61,19 @@ if (loading) {
 
 if (!user) {
     return <p>Kirjaudu sisään jättääksesi arvostelun.</p>
+}
+
+if (oldReview){
+    return( 
+    <div>
+    <h3> Olet jo tehnyt arvostelun! </h3>
+    {[1,2,3,4,5].map((star) =>
+    <span key={star}>
+        {star <= oldReview.rating ? "★" : "☆"}
+    </span>)}
+    <p> {oldReview.comment} </p>
+    </div>
+    )
 }
 
 if (madeReview){
