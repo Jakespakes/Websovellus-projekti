@@ -4,23 +4,20 @@ import BsNavbar from "react-bootstrap/Navbar";
 import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Button from "react-bootstrap/Button";
+import { useNavigate } from "react-router-dom";
 
 export default function NavBar({
   searchQuery,
   setSearchQuery,
   onLoginClick,
   user,
-  onLogout,
-  setShowProfile
+  onLogout
 }) {
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
   };
-
-  function toggleVisibility() {
-      setShowProfile((currentlyVisible) => !currentlyVisible);
-  } 
 
   return (
     <BsNavbar
@@ -61,9 +58,13 @@ export default function NavBar({
             {user ? (
               <div className="d-flex align-items-center gap-2">
 
-                <span className="text-white" onClick={toggleVisibility}>
+                <Button
+                  variant="link"
+                  className="text-white text-decoration-none p-0"
+                  onClick={() => navigate('/profile')}
+                >
                   Tervetuloa, {user.username}
-                </span>
+                </Button>
 
                 <Button
                   variant="outline-light"
