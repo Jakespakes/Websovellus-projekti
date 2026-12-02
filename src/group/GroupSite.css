@@ -131,3 +131,24 @@
 .group-members-list span {
     color: #777;
 }
+
+.review-section {
+    width: 100%;
+}
+
+.review-section-title {
+    margin-bottom: 20px;
+}
+
+.review-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.review-empty {
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    color: #666;
+}
