@@ -9,7 +9,7 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
 
     const { login } = useAuth();
 
-// Form states
+    // Form states
     const [username, setUsername] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -36,26 +36,24 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
         /* setMessage(''); */
 
         // Password confirmation
-        if (isRegistering && password !== confirmPassword) 
-        {
+        if (isRegistering && password !== confirmPassword) {
             setMessage('Salasanat eivät täsmää!');
             return;
         }
 
         setLoading(true);
 
-        try
-        {
+        try {
             const endpoint = isRegistering
                 ? '/register'
                 : '/login';
-        
+
             const body = isRegistering
                 ? { username, email, password }
                 : { email, password };
 
             const response = await login(email, password);
-            
+
             /* const response = await fetch(
                 `/api/auth${endpoint}`,
                 {
@@ -68,11 +66,11 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
                 }
             ) */
 
-/*             const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || 'Jotain meni pieleen.');
-            } */
+            /*             const data = await response.json();
+            
+                        if (!response.ok) {
+                            throw new Error(data.message || 'Jotain meni pieleen.');
+                        } */
 
             /* setMessage(response.message || 'Toimii!'); */
 
@@ -109,11 +107,11 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
                 >
                     &times;
                 </button>
-                
-                <h2>{ isRegistering ? 'Luo käyttäjä' : 'Kirjaudu sisään' }</h2>
+
+                <h2>{isRegistering ? 'Luo käyttäjä' : 'Kirjaudu sisään'}</h2>
 
                 <form onSubmit={handleSubmit}>
-                     {isRegistering && (
+                    {isRegistering && (
                         <div className="form-group">
                             <label htmlFor="username">Käyttäjänimi</label>
                             <input
@@ -169,14 +167,27 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
                             <label htmlFor="confirm-password">
                                 Toista salasana
                             </label>
+                            <div className="password-input-wrapper">
                             <input
-                                type="password"
+                                type={visible ? "text" : "password"}
                                 id="confirm-password"
                                 placeholder="Toista salasana"
                                 value={confirmPassword}
                                 onChange={(e) => setConfirmPassword(e.target.value)}
                                 required
                             />
+                            <button
+                                className="password-toggle"
+                                type="button"
+                                aria-label={visible ? "Piilota salasana" : "Näytä salasana"}
+                                onClick={() => setVisible((current) => !current)}
+                            >
+                                {visible
+                                    ? <img src="./visibility_off.svg" alt="Piilota" />
+                                    : <img src="./visibility_on.svg" alt="Näytä" />
+                                }
+                            </button>
+                            </div>
                         </div>
                     )}
 
@@ -189,7 +200,7 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
                     <button type="submit" disabled={loading}>
                         {loading
                             ? 'Odota hetki...'
-                            : isRegistering 
+                            : isRegistering
                                 ? 'Rekisteröidy'
                                 : 'Kirjaudu sisään'}
                     </button>

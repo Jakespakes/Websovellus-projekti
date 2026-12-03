@@ -113,13 +113,7 @@ function App() {
                   </div>
                 )}
 
-                {showLogin && (
-                  <Login
-                    onClose={() => setShowLogin(false)}
-                    onLogin={handleLogin}
-                    initialMode={loginMode}
-                  />
-                )}
+
 
                 {showGroupCreation && (
                   <GroupCreation
@@ -146,7 +140,15 @@ function App() {
                       : <p className="profilepage-error">Kirjaudu sisään nähdäksesi profiilisi.</p>
                   }
                 />
+
               </Routes>
+              {showLogin && (
+                <Login
+                  onClose={() => setShowLogin(false)}
+                  onLogin={handleLogin}
+                  initialMode={loginMode}
+                />
+              )}
             </main>
           </Row>
 
@@ -155,7 +157,7 @@ function App() {
               setMobileSidebarOpen(!mobileSidebarOpen)
             }
           />
-          
+
           <div />
 
 
@@ -179,6 +181,7 @@ function App() {
       </Container>
       <Footer />
     </div>
-) }
+  )
+}
 
-      export default App
+export default App

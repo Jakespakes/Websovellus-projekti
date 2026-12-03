@@ -44,30 +44,39 @@
 }
 
 .mobile-footer {
-    display: none;
+  display: none;
 }
 
 @media (max-width: 768px) {
 
-    .mobile-footer {
+  .mobile-footer {
 
-        display: flex;
+    display: flex;
 
-        position: fixed;
+    position: fixed;
 
-        bottom: 0;
-        left: 0;
+    bottom: 0;
+    left: 0;
 
-        width: 100%;
+    width: 100%;
 
-        z-index: 9999;
+    z-index: 9999;
 
-        background-color: #23094c;
-    }
-    
-    .sidebar-card {
-        opacity: 1;
-        display: auto;
-    }
+    background-color: #23094c;
+  }
 
+  .sidebar-card {
+    opacity: 1;
+    display: auto;
+  }
+
+  .navbar-offcanvas-title {
+    background-color: #140527;
+  }
+
+}
+
+.Offcanvas {
+  --bs-offcanvas-width: 55vw;
+  background-color: #140527;
 }

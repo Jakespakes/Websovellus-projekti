@@ -6,7 +6,7 @@ import Nav from "react-bootstrap/Nav";
 import Button from "react-bootstrap/Button";
 import { useState } from "react";
 import Offcanvas from "react-bootstrap/Offcanvas";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 export default function NavBar({
   searchQuery,
@@ -16,6 +16,7 @@ export default function NavBar({
   onLogout
 }) {
   const navigate = useNavigate();
+  const location = useLocation();
 
 
   const [showMenu, setShowMenu] = useState(false);
@@ -24,8 +25,8 @@ export default function NavBar({
     e.preventDefault();
   };
 
-  function toggleVisibility() {
-    setShowProfile((currentlyVisible) => !currentlyVisible);
+  function toggleProfilePage() {
+    navigate(location.pathname === '/profile' ? '/' : '/profile');
   }
 
   return (
@@ -41,11 +42,7 @@ export default function NavBar({
 
       <Container>
 
-
-
-
         <div className="navbar-content d-flex align-items-center w-100">
-
 
           <form
             className="search-content d-flex gap-2 align-items-center flex-wrap flex-grow-1"
@@ -66,21 +63,23 @@ export default function NavBar({
             {user ? (
               <div className="profile-button d-flex align-items-center gap-2">
 
+                <span className="text-white" onClick={toggleProfilePage}>
+                  Tervetuloa, {user.username}
+                </span>
+
                 <Button
                   variant="link"
                   className="text-white text-decoration-none p-0"
-                  onClick={() => navigate('/profile')}
-                >
-                  Tervetuloa, {user.username}
-                </Button>
+                  onClick={() => {
+                    navigate('/profile');
 
-                <Button
-                  variant="outline-light"
-                  onClick={onLogout}
+                    setTimeout(() => {
+                      setShowMenu(false);
+                    }, 300);
+                  }}
                 >
-                  Kirjaudu ulos
-                </Button>
 
+                </Button>
               </div>
             ) : (
               <Button className="desktop-login"
@@ -98,6 +97,7 @@ export default function NavBar({
         </div>
       </Container>
       <Offcanvas
+        className="navbar-menu"
         show={showMenu}
         onHide={() => setShowMenu(false)}
         placement="end"
@@ -105,8 +105,8 @@ export default function NavBar({
 
         <Offcanvas.Header closeButton>
 
-          <Offcanvas.Title >
-            Valikko
+          <Offcanvas.Title className="navbar-offcanvas-title">
+            Testi
           </Offcanvas.Title>
 
         </Offcanvas.Header>
@@ -136,9 +136,19 @@ export default function NavBar({
           ) : (
 
             <>
-              <p>
-                Tervetuloa {user.username}
-              </p>
+              <Button
+                variant="link"
+                className="text-white text-decoration-none p-0"
+                onClick={() => {
+                  toggleProfilePage();
+
+                  setTimeout(() => {
+                    setShowMenu(false);
+                  }, 300);
+                }}
+              >
+                Tervetuloa, {user.username}
+              </Button>
 
               <Button
                 className="w-100"
@@ -154,6 +164,6 @@ export default function NavBar({
 
       </Offcanvas>
 
-    </BsNavbar>
+    </BsNavbar >
   );
 }

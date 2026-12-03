@@ -142,7 +142,7 @@ export default function SideBar({
 
                 <Offcanvas.Header closeButton>
                     <Offcanvas.Title>
-                        Valikko
+                        Menu
                     </Offcanvas.Title>
                 </Offcanvas.Header>
 
@@ -210,7 +210,7 @@ export default function SideBar({
                                             key={group.id}
                                             action
                                             onClick={() => navigate(`/groups/${group.id}`)}>
-                                                
+
                                             {group.name}
                                         </ListGroup.Item>
                                     ))
@@ -225,7 +225,6 @@ export default function SideBar({
                         </Card>
 
                     )}
-
                 </Offcanvas.Body>
 
             </Offcanvas>

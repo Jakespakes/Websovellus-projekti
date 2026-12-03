@@ -28,6 +28,10 @@
   min-width: 0;
 }
 
+.movie-NavBar .menuButton {
+  display: none !important;
+}
+
 .search-content {
   flex: 1 1 15rem;
   min-width: 0;
@@ -58,6 +62,7 @@
   .movie-NavBar {
     height: auto;
   }
+
   .desktop-login {
     display: none !important;
   }
@@ -74,9 +79,18 @@
   }
 
   .navbar-content>.nav {
-    width: 100%;
-    margin-left: 0 !important;
-    display: none !important;
+    width: auto;
+    margin-left: auto !important;
+    display: flex !important;
+    align-items: center;
+  }
+
+  .movie-NavBar .menuButton {
+    display: inline-block !important;
+  }
+
+  .navbar-content>.nav .profile-button {
+    display: none;
   }
 
   .search-content {
@@ -88,6 +102,7 @@
     width: 3rem;
     height: auto;
   }
+
 }
 
 .Mobile-login-button {
@@ -102,4 +117,21 @@
 .profile-button {
   cursor: pointer;
 
+}
+
+.navbar-menu {
+  --bs-offcanvas-width: min(20rem, 85vw) !important;
+  background-color: #140527;
+}
+
+.navbar-menu .offcanvas-header {
+  background-color: #140527;
+}
+
+.navbar-menu .offcanvas-title {
+  color: white;
+}
+
+.navbar-menu .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
 }
