@@ -12,7 +12,7 @@ export default function Moviemodal({ movie, onClose }) {
     return (
         <div className="modal-overlay" onClick={onClose}>
             <div
-                className="modal-content"
+                className="movie-modal-content"
                 onClick={(e) => e.stopPropagation()}
             >
                 <button
