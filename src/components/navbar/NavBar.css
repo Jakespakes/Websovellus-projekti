@@ -99,6 +99,7 @@
   padding: 1rem;
 }
 
-.menuButton {
-  display: none;
+.profile-button {
+  cursor: pointer;
+
 }

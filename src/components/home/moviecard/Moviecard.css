@@ -11,10 +11,11 @@
 
 
 }
-.moviecard > .movie-card {
+
+.moviecard>.movie-card {
     flex-shrink: 0;
     width: 19rem;
-    border: 2px solid rgb(2, 2, 2);
+    border: 2px solid rgb(0, 0, 0);
     background: linear-gradient(120deg,
             #35156d 10%,
             #05D1FF 250%);
@@ -37,8 +38,10 @@
 
 .moviecard img {
     display: block;
-    border: 2px solid rgb(0, 0, 0);
     cursor: pointer;
+    width: 135%;
+    padding-left: 2rem;
+    padding-top: 1rem;
 }
 
 .movie-details {
@@ -55,7 +58,7 @@
     justify-content: center;
     gap: 0.6rem;
     justify-content: flex-start;
-    
+
 
     p {
         background-color: rgb(255, 1, 1);
@@ -73,11 +76,12 @@
 
 .movie-overview {
     background-color: rgba(183, 182, 182, 0.5);
-
     padding: 0.6rem;
-
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 8;
+    overflow: hidden;
     border-radius: 1rem;
-
     border: 2px solid black;
 }
 
@@ -94,7 +98,7 @@
 
     .moviecard>div {
 
-        
+
 
         border: 2px solid rgb(2, 2, 2);
 
@@ -112,6 +116,9 @@
         max-width: 100%;
         display: block;
         margin: 0 auto;
+        padding-left: 2rem;
+        padding-right: 2rem;
+        padding-top: 1rem;
     }
 
     .movie-details {

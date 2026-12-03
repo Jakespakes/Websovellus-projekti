@@ -63,7 +63,7 @@ export default function NavBar({
           <Nav className="ms-auto">
 
             {user ? (
-              <div className="d-flex align-items-center gap-2">
+              <div className="profile-button d-flex align-items-center gap-2">
 
                 <span className="text-white" onClick={toggleVisibility}>
                   Tervetuloa, {user.username}
