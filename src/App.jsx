@@ -12,6 +12,8 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import Container from 'react-bootstrap/Container'
 import Row from 'react-bootstrap/Row'
 import Col from 'react-bootstrap/Col'
+import { AuthProvider } from './components/Authprovider/Authprovider'
+import Profilepage from './components/home/profilepage/Profilepage'
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -47,7 +49,7 @@ function App() {
       }
 
       setUser(null);
-
+      window.location.reload(true);
     } catch (error) {
       console.error('Logout error:', error);
     }
@@ -55,101 +57,128 @@ function App() {
 
   return (
     <div className="outer-container">
-      <Container  fluid="xl" className="app-content d-flex flex-column min-vh-100">
+      <Container fluid="xl" className="app-content d-flex flex-column min-vh-100">
+        <AuthProvider>
+          <Row>
+            <Col>
+              <Navbar
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+                onLoginClick={() => openLogin('login')}
+                user={user}
+                onLogout={handleLogout}
+                setShowProfile={setShowProfile}
+              />
+            </Col>
+          </Row>
 
-        <Row>
-          <Col>
-            <Navbar
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              onLoginClick={() => openLogin('login')}
-              user={user}
-              onLogout={handleLogout}
-              setShowProfile={setShowProfile}
-            />
-          </Col>
-        </Row>
+          <Row>
 
-        <Row>
+            <Col>
+              <SideBar
+                onLoginClick={() => openLogin('login')}
+                onRegisterClick={() => openLogin('register')}
+                onCreateGroupClick={() => setShowGroupCreation(true)}
+                user={user}
+                onLogout={handleLogout}
+                refreshTrigger={groupsRefreshTrigger}
+                isOpen={mobileSidebarOpen}
+                onClose={() => setMobileSidebarOpen(false)}
+              />
+            </Col>
 
-          <Col>
-            <SideBar
-              onLoginClick={() => openLogin('login')}
-              onRegisterClick={() => openLogin('register')}
-              onCreateGroupClick={() => setShowGroupCreation(true)}
-              user={user}
-              onLogout={handleLogout}
-              refreshTrigger={groupsRefreshTrigger}
-              isOpen={mobileSidebarOpen}
-              onClose={() => setMobileSidebarOpen(false)}
-            />
-          </Col>
+            <main className="content">
+              <Routes>
+                {/* Homepage */}
+                <Route
+                  path="/"
+                  element={
+                    <Home
+                      searchQuery={searchQuery}
+                      user={user}
+                      showProfile={showProfile}
+                    />
+                  }
+                />
+                {/* Reusable route for groups */}
+                <Route
+                  path="/groups/:groupID"
+                  element={<GroupSite user={user} />}
+                />
 
-          <main className="content">
-            <Routes>
-              {/* Homepage */}
-              <Route
-                path="/"
-                element={
-                  <Home
-                    searchQuery={searchQuery}
-                    user={user}
-                    showProfile={showProfile}
+
+                {groupSuccessMessage && (
+                  <div className="success-notification">
+                    {groupSuccessMessage}
+                  </div>
+                )}
+
+                {showLogin && (
+                  <Login
+                    onClose={() => setShowLogin(false)}
+                    onLogin={handleLogin}
+                    initialMode={loginMode}
                   />
-                }
-              />
-              {/* Reusable route for groups */}
-              <Route
-                path="/groups/:groupID"
-                element={<GroupSite user={user} />}
-              />
-            </Routes>
-          </main>
-        </Row>
+                )}
 
+                {showGroupCreation && (
+                  <GroupCreation
+                    onClose={() => setShowGroupCreation(false)}
+                    onSuccess={(groupName) => {
+                      setShowGroupCreation(false);
+                      setGroupsRefreshTrigger(prev => prev + 1);
+                      setGroupSuccessMessage(
+                        `Ryhmä "${groupName}" luotu onnistuneesti!`
+                      );
 
+                      setTimeout(() => {
+                        setGroupSuccessMessage('');
+                      }, 5000);
+                    }}
+                  />
+                )}
+                {/* Route for profilepage */}
+                <Route
+                  path="/profile"
+                  element={
+                    user
+                      ? <Profilepage user={user} />
+                      : <p className="profilepage-error">Kirjaudu sisään nähdäksesi profiilisi.</p>
+                  }
+                />
+              </Routes>
+            </main>
+          </Row>
 
-        {groupSuccessMessage && (
-          <div className="success-notification">
-            {groupSuccessMessage}
-          </div>
-        )}
-
-        {showLogin && (
-          <Login
-            onClose={() => setShowLogin(false)}
-            onLogin={handleLogin}
-            initialMode={loginMode}
+          <MobileFooter
+            onMenuClick={() =>
+              setMobileSidebarOpen(!mobileSidebarOpen)
+            }
           />
-        )}
+          
+          <div />
 
-        {showGroupCreation && (
-          <GroupCreation
-            onClose={() => setShowGroupCreation(false)}
-            onSuccess={(groupName) => {
-              setShowGroupCreation(false);
-              setGroupsRefreshTrigger(prev => prev + 1);
-              setGroupSuccessMessage(
-                `Ryhmä "${groupName}" luotu onnistuneesti!`
-              );
 
-              setTimeout(() => {
-                setGroupSuccessMessage('');
-              }, 5000);
-            }}
-          />
-        )}
+          {showGroupCreation && (
+            <GroupCreation
+              onClose={() => setShowGroupCreation(false)}
+              onSuccess={(groupName) => {
+                setShowGroupCreation(false);
+                setGroupsRefreshTrigger(prev => prev + 1);
+                setGroupSuccessMessage(
+                  `Ryhmä "${groupName}" luotu onnistuneesti!`
+                );
+
+                setTimeout(() => {
+                  setGroupSuccessMessage('');
+                }, 5000);
+              }}
+            />
+          )}
+        </AuthProvider>
       </Container>
-
-      <MobileFooter
-        onMenuClick={() =>
-          setMobileSidebarOpen(!mobileSidebarOpen)
-        }
-      />
       <Footer />
-      <div />
-
-    </div>)
-}
+    </div>
+) }
 
       export default App

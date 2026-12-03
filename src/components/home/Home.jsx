@@ -4,9 +4,8 @@ import Moviecard from './moviecard/Moviecard.jsx'
 import Personcard from './personcard/Personcard.jsx'
 import "./Home.css"
 import Container from 'react-bootstrap/Container'
-import Profilepage from './profilepage/Profilepage.jsx'
 
-export default function Home({ searchQuery, user, showProfile }) {
+export default function Home({ searchQuery }) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -81,9 +80,8 @@ export default function Home({ searchQuery, user, showProfile }) {
 
   const movies = searchedAnything.filter(item => item.media_type === "movie");
   const people = searchedAnything.filter(item => item.media_type === "person");
-  /* const series = searchedAnything.filter(item => item.media_type === "tv"); */
 
-  if (loading) return <main><h1>Ladataan tietoja...</h1></main>
+  if (loading) return <main><h1>Ladataan tietoja...</h1></main>;
 
   return (
     <div>
@@ -94,7 +92,7 @@ export default function Home({ searchQuery, user, showProfile }) {
         </p>
       ) : null}
 
-      {showMovies && !showProfile && (
+      {showMovies && (
         <>
           <div className="searched-person-list">
             <Personcard
@@ -118,19 +116,6 @@ export default function Home({ searchQuery, user, showProfile }) {
           </div>
         </>
       )}
-      
-      {showProfile && 
-        user ? ( 
-          <Profilepage 
-            user={user}
-          />
-        ) : (
-          <p className="profilepage-error">
-            Käyttäjätietoja ei voitu ladata
-          </p>
-        )
-      }
-
     </div>
   )
 }

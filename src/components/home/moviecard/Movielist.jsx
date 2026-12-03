@@ -5,6 +5,7 @@ export default function Movielist({ movieId }) {
     const [open, setOpen] = useState(false);
     const [movieList, setMovieList] = useState([]);
     const [selectedListId, setSelectedListId] = useState(0);
+
     const [response, setResponse] = useState("");
     const [showCreateForm, setShowCreateForm] = useState(false);
     const [listsLoaded, setListsLoaded] = useState(false);
@@ -71,9 +72,8 @@ export default function Movielist({ movieId }) {
                 Lisää listaan
             </button>
 
-            {open && movieList.length === 0 && listsLoaded && (
+            {open && listsLoaded && (
                 <div>
-                    <p>Sinulla ei ole yhtään listoja, haluatko tehdä yhden?</p>
                     <button type="button" onClick={() => setShowCreateForm(true)}>
                         Tee lista
                     </button>
@@ -108,7 +108,7 @@ export default function Movielist({ movieId }) {
                 </form>
             )}
 
-            {open && listsLoaded && movieList.length > 0 && ( 
+            {!showCreateForm && open && listsLoaded && movieList.length > 0 && ( 
                 <form onSubmit={handleSubmit}>
                     <select 
                         name="movie-list"

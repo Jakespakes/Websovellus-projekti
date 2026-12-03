@@ -6,15 +6,16 @@ import Nav from "react-bootstrap/Nav";
 import Button from "react-bootstrap/Button";
 import { useState } from "react";
 import Offcanvas from "react-bootstrap/Offcanvas";
+import { useNavigate } from "react-router-dom";
 
 export default function NavBar({
   searchQuery,
   setSearchQuery,
   onLoginClick,
   user,
-  onLogout,
-  setShowProfile
+  onLogout
 }) {
+  const navigate = useNavigate();
 
 
   const [showMenu, setShowMenu] = useState(false);
@@ -65,9 +66,13 @@ export default function NavBar({
             {user ? (
               <div className="profile-button d-flex align-items-center gap-2">
 
-                <span className="text-white" onClick={toggleVisibility}>
+                <Button
+                  variant="link"
+                  className="text-white text-decoration-none p-0"
+                  onClick={() => navigate('/profile')}
+                >
                   Tervetuloa, {user.username}
-                </span>
+                </Button>
 
                 <Button
                   variant="outline-light"

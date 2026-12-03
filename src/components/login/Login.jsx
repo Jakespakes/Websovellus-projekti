@@ -1,16 +1,20 @@
 import { useState } from 'react';
 import './Login.css';
+import { useAuth } from '../Authprovider/Authprovider';
 
 function Login({ onClose, onLogin, initialMode = 'login' }) {
     const [isRegistering, setIsRegistering] = useState(
         initialMode === 'register'
     );
 
+    const { login } = useAuth();
+
 // Form states
     const [username, setUsername] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
+    const [visible, setVisible] = useState(false);
 
     // API states
     const [message, setMessage] = useState('');
@@ -19,7 +23,7 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
     //Reset form when toggling mode
     const toggleMode = () => {
         setIsRegistering(!isRegistering);
-        setMessage('');
+        /* setMessage(''); */
         setUsername('');
         setEmail('');
         setPassword('');
@@ -29,7 +33,7 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        setMessage('');
+        /* setMessage(''); */
 
         // Password confirmation
         if (isRegistering && password !== confirmPassword) 
@@ -50,7 +54,9 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
                 ? { username, email, password }
                 : { email, password };
 
-            const response = await fetch(
+            const response = await login(email, password);
+            
+            /* const response = await fetch(
                 `/api/auth${endpoint}`,
                 {
                     method: 'POST',
@@ -60,22 +66,22 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
                     credentials: 'include',
                     body: JSON.stringify(body)
                 }
-            )
+            ) */
 
-            const data = await response.json();
+/*             const data = await response.json();
 
             if (!response.ok) {
                 throw new Error(data.message || 'Jotain meni pieleen.');
-            }
+            } */
 
-            setMessage(data.message || 'Success!');
+            /* setMessage(response.message || 'Toimii!'); */
 
             if (!isRegistering) {
-                if (!data.user) {
+                if (!response.user) {
                     throw new Error('Emme löytäneet käyttäjää näillä tunnuksilla.');
                 }
                 // Login successful.
-                onLogin(data.user);
+                onLogin(response.user);
             }
             else {
                 // Clear password fields after successfull registration
@@ -135,14 +141,27 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
 
                     <div className="form-group">
                         <label htmlFor="password">Salasana</label>
-                        <input
-                            type="password"
-                            id="password"
-                            placeholder="Salasana"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                        />
+                        <div className="password-input-wrapper">
+                            <input
+                                type={visible ? "text" : "password"}
+                                id="password"
+                                placeholder="Salasana"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                            />
+                            <button
+                                className="password-toggle"
+                                type="button"
+                                aria-label={visible ? "Piilota salasana" : "Näytä salasana"}
+                                onClick={() => setVisible((current) => !current)}
+                            >
+                                {visible
+                                    ? <img src="./visibility_off.svg" alt="Piilota" />
+                                    : <img src="./visibility_on.svg" alt="Näytä" />
+                                }
+                            </button>
+                        </div>
                     </div>
 
                     {isRegistering && (

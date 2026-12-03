@@ -75,6 +75,23 @@
     border-color: #6366f1;
 }
 
+.password-input-wrapper {
+    display: flex;
+}
+
+.password-input-wrapper input {
+    flex: 1;
+}
+
+.password-toggle {
+    cursor: pointer;
+}
+
+.password-toggle img {
+    width: 20px;
+    height: 20px;
+}
+
 .auth-card form > button {
     width: 100%;
     padding: 13px;
