@@ -18,6 +18,7 @@ export default function SideBar({
 }) {
 
     const [groups, setGroups] = useState([]);
+    const [isPinnedOpen, setIsPinnedOpen] = useState(false);
     const navigate = useNavigate();
 
     const isLoggedIn = false;
@@ -49,7 +50,16 @@ export default function SideBar({
         <>
             {/* Desktop sidebar */}
 
-            <aside className="SideBar d-none d-md-block">
+            <aside className={`SideBar d-none d-md-block${isPinnedOpen ? " is-pinned-open" : ""}`}>
+                <button
+                    type="button"
+                    className="sidebar-toggle"
+                    aria-label="Toggle sidebar"
+                    aria-pressed={isPinnedOpen}
+                    onClick={() => setIsPinnedOpen((pinned) => !pinned)}
+                >
+                    OPEN
+                </button>
 
                 {!user ? (
 

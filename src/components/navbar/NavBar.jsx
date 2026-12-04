@@ -106,7 +106,7 @@ export default function NavBar({
         <Offcanvas.Header closeButton>
 
           <Offcanvas.Title className="navbar-offcanvas-title">
-            Testi
+            Profile Menu
           </Offcanvas.Title>
 
         </Offcanvas.Header>
