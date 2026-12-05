@@ -2,24 +2,51 @@ import './Profilepage.css';
 import useLists from '../../../hooks/useList.js';
 import useListItems from '../../../hooks/useListItems.js';
 import useMovie from '../../../hooks/useMovie.js';
+import useMovieCredits from '../../../hooks/useMovieCredits.js';
+import Moviemodal from '../moviecard/Moviemodal.jsx';
+import { useState } from 'react';
 
 function MovieListItem({ item }) {
-    const { movie, error } = useMovie(item.movie_id);
+    const { movie, movieError } = useMovie(item.movie_id);
+    const { credits, creditsError } = useMovieCredits(item.movie_id);
+    
+    const [selectedMovie, setSelectedMovie] = useState(false);
 
-    if (error) return (
+    if (movieError) return (
         <p className="error-message">
-            Elokuvan lataaminen epäonnistui {error.message}
+            Elokuvan lataaminen epäonnistui {movieError.message}
         </p>
     );
 
     return (
-        <div className="movie-list-item">
-            <img
-                src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
-                alt="Elokuvan juliste"
-            />
-            <p>{movie.title}</p>
-        </div>
+        <>
+            <div className="movie-list-item">
+                <img
+                    src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+                    alt="Elokuvan juliste"
+                    onClick={() => setSelectedMovie(true)}
+                />
+                <p 
+                    className="profile-page-movie-title"
+                    onClick={() => setSelectedMovie(true)}
+                >
+                    {movie.title}
+                </p>
+            </div>
+
+            {selectedMovie && credits && (
+                <Moviemodal 
+                    movie={credits}
+                    onClose={() => setSelectedMovie(null)}
+                />
+            )}
+
+            {selectedMovie && creditsError && (
+                <p className='error-message'>
+                    Elokuvien tietojen lataaminen epäonnistui. {creditsError.message}
+                </p>
+            )}
+        </>
     );
 }
 

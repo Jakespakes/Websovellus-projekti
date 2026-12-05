@@ -27,3 +27,10 @@ export async function updateReviewQuery(rating, comment, id, userId) {
         [rating, comment, id, userId]);
     return result.rows[0];
 }
+
+export async function findReviewByMovieAndUser(movieID, userID){
+    const result = await pool.query('SELECT * FROM reviews WHERE movie_id = $1 AND user_id = $2', 
+        [movieID, userID]);
+
+    return result.rows[0];
+}

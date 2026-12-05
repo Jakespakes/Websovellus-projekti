@@ -14,6 +14,7 @@ import Container from 'react-bootstrap/Container'
 import Row from 'react-bootstrap/Row'
 import Col from 'react-bootstrap/Col'
 import { AuthProvider } from './components/Authprovider/Authprovider'
+import Profilepage from './components/home/profilepage/Profilepage'
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -24,7 +25,6 @@ function App() {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [user, setUser] = useState(null);
   const [loginMode, setLoginMode] = useState('login');
-  const [showProfile, setShowProfile] = useState(false);
 
   const openLogin = (mode = 'login') => {
     setLoginMode(mode);
@@ -66,7 +66,6 @@ function App() {
           onLoginClick={() => openLogin('login')}
           user={user}
           onLogout={handleLogout}
-          setShowProfile={setShowProfile}
         />
       </Col>
     </Row>
@@ -94,8 +93,6 @@ function App() {
             element={
               <Home
                 searchQuery={searchQuery}
-                user={user}
-                showProfile={showProfile}
               />
             }
           />
@@ -103,6 +100,15 @@ function App() {
           <Route
             path="/groups/:groupId"
             element={<GroupSite user={user}/>}
+          />
+          {/* Route for profilepage */}
+          <Route
+            path="/profile"
+            element={
+              user
+                ? <Profilepage user={user} />
+                : <p className="profilepage-error">Kirjaudu sisään nähdäksesi profiilisi.</p>
+            }
           />
         </Routes>
       </main>
