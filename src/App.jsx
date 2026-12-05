@@ -5,7 +5,7 @@ import Navbar from './components/navbar/NavBar'
 import SideBar from './components/sidebar/SideBar'
 import Footer from './components/Footer/Footer'
 import Login from "./components/login/Login"
-import GroupCreation from './group/GroupCreation'
+import GroupCreation from './components/group/GroupCreation'
 import GroupSite from './group/GroupSite'
 import './App.css'
 import MobileFooter from './Mobilefooter/MobileFooter'
@@ -98,7 +98,7 @@ function App() {
           />
           {/* Reusable route for groups */}
           <Route
-            path="/groups/:groupID"
+            path="/groups/:groupId"
             element={<GroupSite user={user}/>}
           />
           {/* Route for profilepage */}
