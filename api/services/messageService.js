@@ -2,6 +2,19 @@ import { createMessage, getMessagesByGroupId, getMessageById, updateMessage, del
 import { getGroupByGroupId, getGroupMember } from '../models/groupModel.js'
 
 export async function sendMessage(groupId, userId, content){
+
+    if (!content?.trim()) {
+        const error = new Error('Et voi lähettää tyhjää viestiä');
+        error.status = 400;
+        throw error;
+    }
+
+    if (content.length > 2000) {
+        const error = new Error('Viesti on liian pitkä');
+        error.status = 400;
+        throw error;
+    }
+
     const member = await getGroupMember(groupId, userId);
 
     if (!member){
@@ -11,6 +24,18 @@ export async function sendMessage(groupId, userId, content){
     }
 
     return await createMessage(groupId, userId, content);
+}
+
+export async function getMessageByMessageId(messageId){
+    const message = await getMessageById(messageId);
+
+    if (!message){
+        const error = new Error('Viestiä ei löytynyt');
+        error.status = 404;
+        throw error;
+    }
+
+    return message;
 }
 
 export async function getGroupMessages(groupId, userId){

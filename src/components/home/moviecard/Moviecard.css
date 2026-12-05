@@ -8,69 +8,40 @@
     width: min(100vw, 1500px);
     gap: 1rem;
     padding: 0.5rem;
-    margin-left: -15rem;
 
 
 }
 
-@media (max-width: 768px) {
-
-    .moviecard {
-        padding: 0.5rem;
-    }
-
-    .moviecard>div {
-
-        width: calc(100vw - 2rem);
-
-        border: 2px solid rgb(2, 2, 2);
-
-        background: linear-gradient(90deg,
-            #3b175f 0%,
-            #2d406c 100%,
-            #3b175f 0%,);
-
-        flex-direction: column;
-        display: flex;
-        align-items: center;
-    }
-
-    .moviecard img {
-
-        width: 18rem;
-        max-width: 100%;
-        display: block;
-        margin: 0 auto;
-    }
-
-    .movie-details {
-        text-align: left;
-    }
-
-    .searched-movies-list,
-    .searched-person-list {
-        margin-top: 1rem;
-    }
+.moviecard>.movie-card {
+    flex-shrink: 0;
+    width: 19rem;
+    border: 2px solid rgb(0, 0, 0);
+    background: linear-gradient(120deg,
+            #35156d 10%,
+            #05D1FF 250%);
+    display: flex;
 }
 
 .moviecard>div {
     flex-shrink: 0;
-    width: 325px;
-
+    width: 19rem;
 
     border: 2px solid rgb(2, 2, 2);
 
-    background: #c2c2c2;
-    background: linear-gradient(90deg, #3b175f 0%, #2d406c 100%);
+    background: linear-gradient(120deg,
+            #35156d 10%,
+            #05D1FF 250%);
 
     display: flex;
 
 }
 
 .moviecard img {
-    width: 18rem;
-    border: 2px solid rgb(0, 0, 0);
+    display: block;
     cursor: pointer;
+    width: 135%;
+    padding-left: 2rem;
+    padding-top: 1rem;
 }
 
 .movie-details {
@@ -85,11 +56,12 @@
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
+    gap: 0.6rem;
     justify-content: flex-start;
 
+
     p {
-        background-color: rgb(183, 182, 182);
+        background-color: rgb(255, 1, 1);
         border: 2px solid rgb(3, 3, 3);
         font-size: 1.5rem;
         border-radius: 1.4rem;
@@ -99,18 +71,62 @@
         max-width: 100%;
         overflow-wrap: anywhere;
     }
+
 }
 
 .movie-overview {
     background-color: rgba(183, 182, 182, 0.5);
-
     padding: 0.6rem;
-
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 8;
+    overflow: hidden;
     border-radius: 1rem;
-
     border: 2px solid black;
 }
 
 .movie-title {
     cursor: pointer;
+    background-color: rgba(183, 182, 182, 0.5);
+}
+
+@media (max-width: 768px) {
+
+    .moviecard {
+        padding: 0.5rem;
+    }
+
+    .moviecard>div {
+
+
+
+        border: 2px solid rgb(2, 2, 2);
+
+        background: linear-gradient(90deg,
+                #35156d 10%,
+                #05D1FF 250%, );
+
+        flex-direction: column;
+        display: flex;
+        align-items: center;
+    }
+
+    .moviecard img {
+
+        max-width: 100%;
+        display: block;
+        margin: 0 auto;
+        padding-left: 2rem;
+        padding-right: 2rem;
+        padding-top: 1rem;
+    }
+
+    .movie-details {
+        text-align: left;
+    }
+
+    .searched-movies-list,
+    .searched-person-list {
+        margin-top: 1rem;
+    }
 }
