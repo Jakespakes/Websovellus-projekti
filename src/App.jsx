@@ -5,7 +5,7 @@ import Navbar from './components/navbar/NavBar'
 import SideBar from './components/sidebar/SideBar'
 import Footer from './components/Footer/Footer'
 import Login from "./components/login/Login"
-import GroupCreation from './group/GroupCreation'
+import GroupCreation from './components/group/GroupCreation'
 import GroupSite from './group/GroupSite'
 import MobileFooter from './Mobilefooter/MobileFooter'
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -157,10 +157,21 @@ function App() {
               setMobileSidebarOpen(!mobileSidebarOpen)
             }
           />
-
-          <div />
-
-
+          {/* Reusable route for groups */}
+          <Route
+            path="/groups/:groupId"
+            element={<GroupSite user={user}/>}
+          />
+          {/* Route for profilepage */}
+          <Route
+            path="/profile"
+            element={
+              user
+                ? <Profilepage user={user} />
+                : <p className="profilepage-error">Kirjaudu sisään nähdäksesi profiilisi.</p>
+            }
+          />
+          
           {showGroupCreation && (
             <GroupCreation
               onClose={() => setShowGroupCreation(false)}
@@ -180,7 +191,7 @@ function App() {
         </AuthProvider>
       </Container>
       <Footer />
-    </div>
+    </div >
   )
 }
 

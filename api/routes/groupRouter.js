@@ -12,10 +12,11 @@ import {
     deleteMember,
     updateMemberRole,
     getGroup,
-    transferOwner
+    transferOwner,
 } from '../controllers/GroupController.js';
-import { createGroupMovieList, getGroupMovieLists } from '../controllers/MovieListController.js';
+import { createGroupMovieList, getGroupMovieLists, updateList, deleteList } from '../controllers/MovieListController.js';
 import { createMessage, getMessages, updateMessage, deleteMessage } from '../controllers/MessageController.js';
+import { findGroupReviews } from '../controllers/ReviewController.js'
 import requireAuth from '../middleware/requireAuth.js';
 
 const router = express.Router();
@@ -46,6 +47,12 @@ router.patch('/:id/owner', requireAuth, transferOwner);
 // Ryhmän elokuvalistat
 router.post('/:id/lists',requireAuth, createGroupMovieList);
 router.get('/:id/lists', requireAuth,getGroupMovieLists);
+router.patch('/:groupId/lists/:id', requireAuth, updateList);
+router.delete('/:groupId/lists/:id', requireAuth, deleteList);
+
+
+// Ryhmän arvostelut
+router.get('/:id/reviews', requireAuth, findGroupReviews);
 
 // Ryhmäviestit
 router.post('/:id/messages', requireAuth, createMessage);
