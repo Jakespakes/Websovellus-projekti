@@ -47,14 +47,14 @@ function GroupMovieLists({ groupId }) {
                 {showListForm && (
                     <form onSubmit={handleSubmit} className="mb-4">
                         <div className="mb-3">
-                            <label htmlFor="listName" className="form-label">Listan nimi</label>
+                            <label htmlFor="listName" className="text-dark form-label">Listan nimi</label>
                             <input id="listName" type="text" className="form-control" 
                                 value={newListName}
                                 onChange={(event) => setNewListName(event.target.value)}
                                 required/>
                         </div>
                         <div className="mb-3">
-                            <label htmlFor="listDescription" className="form-label">Kuvaus</label>
+                            <label htmlFor="listDescription" className="text-dark form-label">Kuvaus</label>
                                 <textarea id="listDescription" className="form-control" rows="3"
                                 value={newListDescription}
                                 onChange={(event) => setNewListDescription(event.target.value)}/>

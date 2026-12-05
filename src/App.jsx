@@ -102,35 +102,9 @@ function App() {
                 />
                 {/* Reusable route for groups */}
                 <Route
-                  path="/groups/:groupID"
+                  path="/groups/:groupId"
                   element={<GroupSite user={user} />}
                 />
-
-
-                {groupSuccessMessage && (
-                  <div className="success-notification">
-                    {groupSuccessMessage}
-                  </div>
-                )}
-
-
-
-                {showGroupCreation && (
-                  <GroupCreation
-                    onClose={() => setShowGroupCreation(false)}
-                    onSuccess={(groupName) => {
-                      setShowGroupCreation(false);
-                      setGroupsRefreshTrigger(prev => prev + 1);
-                      setGroupSuccessMessage(
-                        `Ryhmä "${groupName}" luotu onnistuneesti!`
-                      );
-
-                      setTimeout(() => {
-                        setGroupSuccessMessage('');
-                      }, 5000);
-                    }}
-                  />
-                )}
                 {/* Route for profilepage */}
                 <Route
                   path="/profile"
@@ -157,21 +131,13 @@ function App() {
               setMobileSidebarOpen(!mobileSidebarOpen)
             }
           />
-          {/* Reusable route for groups */}
-          <Route
-            path="/groups/:groupId"
-            element={<GroupSite user={user}/>}
-          />
-          {/* Route for profilepage */}
-          <Route
-            path="/profile"
-            element={
-              user
-                ? <Profilepage user={user} />
-                : <p className="profilepage-error">Kirjaudu sisään nähdäksesi profiilisi.</p>
-            }
-          />
-          
+
+          {groupSuccessMessage && (
+            <div className="success-notification">
+            {groupSuccessMessage}
+            </div>
+          )}
+
           {showGroupCreation && (
             <GroupCreation
               onClose={() => setShowGroupCreation(false)}
@@ -191,7 +157,7 @@ function App() {
         </AuthProvider>
       </Container>
       <Footer />
-    </div >
+    </div>
   )
 }
 

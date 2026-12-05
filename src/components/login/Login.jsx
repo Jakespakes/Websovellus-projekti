@@ -7,7 +7,7 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
         initialMode === 'register'
     );
 
-    const { login } = useAuth();
+    const { login, register } = useAuth();
 
     // Form states
     const [username, setUsername] = useState('');
@@ -23,7 +23,7 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
     //Reset form when toggling mode
     const toggleMode = () => {
         setIsRegistering(!isRegistering);
-        /* setMessage(''); */
+        setMessage('');
         setUsername('');
         setEmail('');
         setPassword('');
@@ -44,51 +44,25 @@ function Login({ onClose, onLogin, initialMode = 'login' }) {
         setLoading(true);
 
         try {
-            const endpoint = isRegistering
-                ? '/register'
-                : '/login';
-
-            const body = isRegistering
-                ? { username, email, password }
-                : { email, password };
-
-            const response = await login(email, password);
-
-            /* const response = await fetch(
-                `/api/auth${endpoint}`,
-                {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    credentials: 'include',
-                    body: JSON.stringify(body)
-                }
-            ) */
-
-            /*             const data = await response.json();
-            
-                        if (!response.ok) {
-                            throw new Error(data.message || 'Jotain meni pieleen.');
-                        } */
-
-            /* setMessage(response.message || 'Toimii!'); */
-
-            if (!isRegistering) {
+            if (isRegistering) {
+                const response = await register(username, email, password);
+                setPassword('');
+                setConfirmPassword('');
+                setMessage(response.message || 'Käyttäjä luotu. Voit nyt kirjautua sisään.');
+            } else {
+                const response = await login(email, password);
                 if (!response.user) {
                     throw new Error('Emme löytäneet käyttäjää näillä tunnuksilla.');
                 }
-                // Login successful.
                 onLogin(response.user);
-            }
-            else {
-                // Clear password fields after successfull registration
-                setPassword('');
-                setConfirmPassword('');
             }
 
         } catch (error) {
-            setMessage(error.message);
+            setMessage(
+                error.response?.data?.error?.message ||
+                error.response?.data?.message ||
+                error.message
+            );
         } finally {
             setLoading(false);
         }
