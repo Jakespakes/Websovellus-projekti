@@ -2,7 +2,7 @@ import axios from 'axios';
 import { useState, useEffect } from 'react';
 
 const useMovie = (id) => {
-    const [movie, setMovie] = useState([]);
+    const [movie, setMovie] = useState(null);
     const [error, setError] = useState('');
 
     useEffect(() => {
@@ -11,11 +11,10 @@ const useMovie = (id) => {
                 const { data } = await axios.get(`/api/movies/id/${id}`);
                 setMovie(data);
                 setError('');
-            } catch(err) {
-                setError(err);
+            } catch(error) {
+                setError(error.response?.data?.message || error.message);
             }
         };
-
         fetchMovie();
     }, [id]);
 

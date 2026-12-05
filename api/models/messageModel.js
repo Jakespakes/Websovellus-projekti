@@ -1,13 +1,22 @@
 import { pool } from './db.js'
 
 export async function createMessage(groupId, userId, content){
-    const result = await pool.query("INSERT INTO messages (group_id, user_id, content) VALUES ($1, $2, $3) RETURNING *",
+    const result = await pool.query(
+    `WITH new_message AS (
+        INSERT INTO messages (group_id, user_id, content)
+        VALUES ($1, $2, $3)
+        RETURNING *
+    )
+    SELECT new_message.*, users.username
+    FROM new_message
+    JOIN users ON users.id = new_message.user_id`,
     [groupId, userId, content]);
     return result.rows[0];
 }
 
 export async function getMessagesByGroupId(groupId){
-    const result = await pool.query("SELECT m.id, m.content, m.created_at, m.updated_at, u.id AS user_id, u.username FROM messages m JOIN users u ON u.id = m.user_id WHERE m.group_id = $1 ORDER BY m.created_at ASC",
+    const result = await pool.query(
+        "SELECT m.id, m.content, m.created_at, m.updated_at, u.id AS user_id, u.username FROM messages m JOIN users u ON u.id = m.user_id WHERE m.group_id = $1 ORDER BY m.created_at ASC",
     [groupId]);
     return result.rows;
 }

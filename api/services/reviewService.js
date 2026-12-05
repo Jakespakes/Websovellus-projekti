@@ -1,9 +1,14 @@
-import { findReviewById, createReviewQuery, deleteReviewQuery, updateReviewQuery } from "../models/reviewModel.js";
+import { findReviewById, getReviewsByGroupId, createReviewQuery, deleteReviewQuery, updateReviewQuery } from "../models/reviewModel.js";
 
 // Haetaan kannasta arvostelu id:n perusteella
 export async function getReview(id) {
     const review = await findReviewById(id);
     return review;
+}
+
+// Haetaan ryhmän jäsenten arvostelut
+export async function getGroupReviews(groupId) {
+    return await getReviewsByGroupId(groupId);
 }
 
 // Luo uuden arvioinnin

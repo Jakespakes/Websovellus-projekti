@@ -4,6 +4,8 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import cors from 'cors'
 import cookieParser from 'cookie-parser'
+import http from 'http'
+import { Server } from 'socket.io'
 import errorHandler from './middleware/errorHandler.js'
 import testRouter from './routes/testRouter.js'
 import movieRouter from './routes/movieRouter.js'
@@ -22,6 +24,30 @@ app.use(express.json())
 app.use(express.urlencoded({ extended: false }))
 app.use(cookieParser())
 app.use(express.static('public'));
+
+const server = http.createServer(app)
+
+const io = new Server(server, {
+  cors: {
+    origin: true,
+    credentials: true
+  }
+})
+
+io.on('connection', socket => {
+  console.log('Socket connected')
+  socket.on('join-group', groupId => {
+    socket.join(`group-${groupId}`)
+  })
+  socket.on('disconnect', () => {
+    console.log('Socket disconnected')
+  })
+})
+
+app.use((req, res, next) => {
+  req.io = io
+  next()
+})
 
 app.use('/api/tests', testRouter)
 app.use('/api/movies', movieRouter)
@@ -65,3 +91,4 @@ app.get(/.*/, (req, res) => {
 app.use(errorHandler)
 
 export default app
+export { server }

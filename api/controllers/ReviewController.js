@@ -1,10 +1,19 @@
-import { getReview, createReviewRecord, deleteReviewById, updateReviewById } from "../services/reviewService.js";
+import { getReview, createReviewRecord, deleteReviewById, updateReviewById, getGroupReviews } from "../services/reviewService.js";
 
 export async function findReview(req, res, next) {
     try {
         const result = await getReview(req.params.id);
         res.status(200).json(result);
     } catch(error) {
+        next(error);
+    }
+}
+
+export async function findGroupReviews(req, res, next) {
+    try {
+        const reviews = await getGroupReviews(req.params.id);
+        res.json(reviews);
+    } catch (error) {
         next(error);
     }
 }
