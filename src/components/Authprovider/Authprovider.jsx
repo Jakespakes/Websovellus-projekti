@@ -33,13 +33,23 @@ export function AuthProvider({ children }) {
     return response.data;
   }
 
+  async function register(username, email, password) {
+    const response = await axios.post(
+        '/api/auth/register',
+        { username, email, password },
+        { withCredentials: true }
+    );
+
+    return response.data;
+  }
+
   async function logout() {
     await axios.post('/api/auth/logout');
     setUser(null);
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );

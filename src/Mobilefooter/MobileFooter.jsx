@@ -4,7 +4,7 @@ import Container from "react-bootstrap/Container";
 
 export default function MobileFooter({ onMenuClick }) {
   return (
-    <footer className="mobile-footer">
+    <footer className="mobileFooter">
 
       <Container fluid>
 

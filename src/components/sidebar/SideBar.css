@@ -1,15 +1,43 @@
 .SideBar {
   position: fixed;
-  width: 10rem;
+  width: 7rem;
   height: calc(100vh - 70px);
   left: 0;
   top: 5.3rem;
   background-color: #140527;
-
+  border-right: 1px solid #01e1fef9;
   transition: width 0.3s ease;
   overflow: hidden;
 }
 
+.sidebar-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  display: block;
+  width: 2.5rem;
+  height: 4.4rem;
+  margin: 0;
+  padding: 0.25rem;
+  color: #0ad8f3;
+  background-color: #23094c;
+  border: 1px solid #0ad8f3;
+  border-radius: 0.35rem;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  cursor: pointer;
+}
+
+.SideBar:hover .sidebar-toggle {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.sidebar-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
 
 /*The sidebar card (has the buttons in it)*/
 .sidebar-card {
@@ -28,41 +56,53 @@
 }
 
 /*Hover settings*/
-.SideBar:hover {
-  width: 15rem;
+.SideBar:hover,
+.SideBar.is-pinned-open {
+  width: 15.2rem;
   background-color: #23094c;
 
 }
 
-.SideBar:not(:hover) {
-  width: 7rem;
-}
-
-.SideBar:hover .sidebar-card {
+.SideBar:hover .sidebar-card,
+.SideBar.is-pinned-open .sidebar-card {
   opacity: 1;
   pointer-events: auto;
 }
 
 .mobile-footer {
-    display: none;
+  display: none;
 }
 
 @media (max-width: 768px) {
 
-    .mobile-footer {
+  .mobile-footer {
 
-        display: flex;
+    display: flex;
 
-        position: fixed;
+    position: fixed;
 
-        bottom: 0;
-        left: 0;
+    bottom: 0;
+    left: 0;
 
-        width: 100%;
+    width: 100%;
 
-        z-index: 9999;
+    z-index: 9999;
 
-        background-color: #23094c;
-    }
+    background-color: #23094c;
+  }
 
+  .sidebar-card {
+    opacity: 1;
+    display: auto;
+  }
+
+  .navbar-offcanvas-title {
+    background-color: #140527;
+  }
+
+}
+
+.Offcanvas {
+  --bs-offcanvas-width: 55vw;
+  background-color: #140527;
 }
