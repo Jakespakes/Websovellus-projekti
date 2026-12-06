@@ -26,10 +26,10 @@ describe('createUser', () => {
         bcrypt.hash.mockResolvedValue('hashedPassword');
 
         createUserRecord.mockResolvedValue({ id: 1, username: 'testaaja', email: 'testi@test.fi'});
-            const user = await createUser('testaaja', 'testi@test.fi', 'Salasana123!');
-            expect(user.id).toBe(1);
-            expect(createUserRecord).toHaveBeenCalledOnce();
-        });
+        const user = await createUser('testaaja', 'testi@test.fi', 'Salasana123!');
+        expect(user.id).toBe(1);
+        expect(createUserRecord).toHaveBeenCalledOnce();
+    });
 
     it('throws when email exists', async () => {
         findUserByEmail.mockResolvedValue({id: 1});
