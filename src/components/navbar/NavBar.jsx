@@ -62,24 +62,8 @@ export default function NavBar({
 
             {user ? (
               <div className="profile-button d-flex align-items-center gap-2">
-
-                <span className="text-white" onClick={toggleProfilePage}>
-                  Tervetuloa, {user.username}
-                </span>
-
-                <Button
-                  variant="link"
-                  className="text-white text-decoration-none p-0"
-                  onClick={() => {
-                    navigate('/profile');
-
-                    setTimeout(() => {
-                      setShowMenu(false);
-                    }, 300);
-                  }}
-                >
-
-                </Button>
+                <Button variant="outline-light" onClick={() => navigate('/groups')}>Ryhmät</Button>
+                <Button variant="outline-light" onClick={toggleProfilePage}>Tervetuloa, {user.username}</Button>
               </div>
             ) : (
               <Button className="desktop-login"

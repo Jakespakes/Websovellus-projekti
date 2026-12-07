@@ -49,7 +49,7 @@ function MovieListItem({ item }) {
 
             {selectedMovie && creditsError && (
                 <p className='error-message'>
-                    Elokuvien tietojen lataaminen epäonnistui. {creditsError.message}
+                    Elokuvien tietojen lataaminen epäonnistui: {creditsError.message}
                 </p>
             )}
         </>
@@ -69,12 +69,10 @@ function MovieList({ list }) {
         <article className="list-item">
             <h4>{list.name}</h4>
             <p>{list.description}</p>
-            <p>Julkinen: 
-                {list.is_public ? "Kyllä" : "Ei"}
-            </p>
+            <p>Julkinen: {list.is_public ? "Kyllä" : "Ei"}</p>
             <p>Listan elokuvat:</p>
             {listItems.length === 0 ? (
-                <h3>Ei ole vielä elokuvia</h3>
+                <h3>Lista on tyhjä</h3>
             ) : (
                 listItems.map((item) => (
                     <MovieListItem key={item.id} item={item} />
@@ -99,7 +97,7 @@ export default function Profilepage({ user }) {
                 <h2>Käyttäjän tiedot</h2>
                 <p>Käyttäjänimi: {user.username}</p>
                 <p>Sähköposti: {user.email}</p>
-                <p>Sinun listat</p>
+                <p>Elokuvalistasi</p>
                 <div className="list-listing">
                     {lists.map((list) => (
                         <MovieList key={list.id} list={list} />

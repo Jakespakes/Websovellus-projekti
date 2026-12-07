@@ -6,7 +6,6 @@
   top: 5.7rem;
   z-index: 1020;
   background-color: #140527;
-  border-right: 1px solid #01e1fef9;
   transition: width 0.3s ease;
   overflow: hidden;
 }
@@ -20,9 +19,8 @@
   height: 4.4rem;
   margin: 0;
   padding: 0.25rem;
-  color: #0ad8f3;
+  color: white;
   background-color: #23094c;
-  border: 1px solid #0ad8f3;
   border-radius: 0.35rem;
   transform: translateY(-50%);
   writing-mode: vertical-rl;

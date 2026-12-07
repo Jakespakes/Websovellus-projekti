@@ -14,6 +14,7 @@ import Row from 'react-bootstrap/Row'
 import Col from 'react-bootstrap/Col'
 import { AuthProvider } from './components/Authprovider/Authprovider'
 import Profilepage from './components/home/profilepage/Profilepage'
+import GroupsPage from './pages/GroupsPage'
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -101,6 +102,10 @@ function App() {
                   }
                 />
                 {/* Reusable route for groups */}
+                <Route
+                  path="/groups"
+                  element={<GroupsPage />}
+                />
                 <Route
                   path="/groups/:groupId"
                   element={<GroupSite user={user} />}

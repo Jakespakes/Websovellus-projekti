@@ -1,6 +1,7 @@
 import express from 'express';
 import { 
     createGroup,
+    getGroups,
     getUserGroups,
     getOwnedGroups,
     updateGroup,
@@ -25,6 +26,7 @@ const router = express.Router();
 
 // Ryhmän luonti, päivitys, poisto ja haku
 router.post('/', requireAuth, createGroup);
+router.get('/', requireAuth, getGroups);
 router.get('/my-groups', requireAuth, getUserGroups);
 router.get('/owned-groups', requireAuth, getOwnedGroups);
 router.patch('/:id', requireAuth, updateGroup);

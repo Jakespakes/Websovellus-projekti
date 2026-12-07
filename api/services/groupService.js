@@ -1,5 +1,7 @@
 import {
     createGroupWithMembers, 
+    getAllGroups,
+    searchGroups,
     getGroupsByUserId, 
     getOwnedGroupsByUserId, 
     deleteGroup, 
@@ -31,6 +33,13 @@ export async function createNewGroup(name, description, ownerId) {
     }
 
     return await createGroupWithMembers(trimmedName, trimmedDescription || null, ownerId);
+}
+
+export async function findGroups(searchTerm) {
+  if (!searchTerm?.trim()) {
+    return await getAllGroups();
+  }
+  return await searchGroups(searchTerm);
 }
 
 export async function getUserGroupsByUserId(userId) {
