@@ -39,11 +39,11 @@ function GroupSite({user}) {
         <div className="container py-4">
             <GroupHeader group={group} groupId={groupId} isMember={isMember}/>
             <GroupNavigation activeSection={activeSection} setActiveSection={setActiveSection} isMember={isMember}/>
-            {activeSection === 'home' && (
+            {activeSection === 'home' && isMember && (
                 <GroupReviews groupId={groupId}/>
                 )
             }
-            {activeSection === 'lists' && (
+            {activeSection === 'lists' && isMember && (
                 <GroupMovieLists groupId={groupId}/>
                 )
             }
@@ -61,7 +61,7 @@ function GroupSite({user}) {
                 <GroupChat groupId={groupId} user={user} members={members} group={group}/>
                 )
             }
-            {activeSection === 'management' && (
+            {activeSection === 'management' && isMember && (
                 <GroupManagement
                         group={group}
                         updateGroup={updateGroup}

@@ -1,5 +1,6 @@
 import {
-    createNewGroup, 
+    createNewGroup,
+    findGroups,
     getUserGroupsByUserId, 
     getUsersOwnedGroups, 
     editGroup, 
@@ -26,6 +27,15 @@ export async function createGroup(req, res, next) {
         }
         next(error);
     }
+}
+
+export async function getGroups(req, res, next) {
+  try {
+        const groups = await findGroups(req.query.search || '');
+        res.json(groups);
+  } catch (error) {
+        next(error);
+  }
 }
 
 export async function getUserGroups(req, res, next) {
