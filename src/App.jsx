@@ -53,6 +53,7 @@ function App() {
                 user={user}
                 onLogout={handleLogout}
                 setShowProfile={setShowProfile}
+                selectedSearchOption={selectedSearchOption}
               />
             </Col>
           </Row>
@@ -82,6 +83,7 @@ function App() {
                       searchQuery={searchQuery}
                       user={user}
                       showProfile={showProfile}
+                      selectedSearchOption={selectedSearchOption}
                     />
                   }
                 />

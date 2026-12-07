@@ -7,23 +7,28 @@ import { useState } from "react";
 import { Link } from 'react-router-dom';
 import Offcanvas from "react-bootstrap/Offcanvas";
 import { useLocation, useNavigate } from "react-router-dom";
+import Dropdown from "react-bootstrap/Dropdown";
 
 export default function NavBar({
   searchQuery,
   setSearchQuery,
   onLoginClick,
   user,
-  onLogout
+  onLogout,
+  selectedSearchOption
 }) {
   const navigate = useNavigate();
   const location = useLocation();
 
-
   const [showMenu, setShowMenu] = useState(false);
+  const [selectedSearchOption, setSelectedSearchOption] = useState("movies");
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-  };
+  const searchOptions = [
+    ["movies", "Elokuvat"],
+    ["persons", "Henkilöt"],
+    ["genres", "Genret"],
+    ["date", "Vuosiluku"]
+  ];
 
   function toggleProfilePage() {
     navigate(location.pathname === '/profile' ? '/' : '/profile');
@@ -40,10 +45,9 @@ export default function NavBar({
         <div className="navbar-content d-flex align-items-center w-100">
 
           <form
-            className="search-content d-flex gap-2 align-items-center flex-wrap flex-grow-1"
-            onSubmit={handleSubmit}
+            className="search-content d-flex gap-2 align-items-center flex-grow-1"
+            onSubmit={(e) => e.preventDefault()}
           >
-
             <input
               className="form-control"
               placeholder="Hae elokuvia tai näyttelijöitä"
@@ -51,6 +55,32 @@ export default function NavBar({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
+            <Dropdown autoClose="outside">
+              <Dropdown.Toggle id="search-type-dropdown" type="button">
+                Haku vaihtoehdot
+              </Dropdown.Toggle>
+              <Dropdown.Menu className="search-filter-menu">
+                {searchOptions.map(([filter, label]) => (
+                  <div className="search-filter-option" key={filter}>
+                    <input
+                      className="form-check-input"
+                      type="checkbox"
+                      id={filter}
+                      checked={selectedSearchOption === filter}
+                      onChange={(e) => setSelectedSearchOption(
+                        e.target.checked ? filter : null
+                      )}
+                    />
+                    <label
+                      className="form-check-label"
+                      htmlFor={filter}
+                    >
+                      {label}
+                    </label>
+                  </div>
+                ))}
+              </Dropdown.Menu>
+            </Dropdown>
           </form>
 
           <Nav className="ms-auto">
