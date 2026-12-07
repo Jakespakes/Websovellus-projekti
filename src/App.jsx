@@ -72,9 +72,9 @@ function App() {
             </Col>
           </Row>
 
-          <Row>
+          <Row className="main-layout">
 
-            <Col>
+            <Col className="d-none d-lg-block">
               <SideBar
                 onLoginClick={() => openLogin('login')}
                 onRegisterClick={() => openLogin('register')}

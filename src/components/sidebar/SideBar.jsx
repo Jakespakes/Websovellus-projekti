@@ -50,7 +50,7 @@ export default function SideBar({
         <>
             {/* Desktop sidebar */}
 
-            <aside className={`SideBar d-none d-md-block${isPinnedOpen ? " is-pinned-open" : ""}`}>
+            <aside className={`SideBar d-none d-lg-block${isPinnedOpen ? " is-pinned-open" : ""}`}>
                 <button
                     type="button"
                     className="sidebar-toggle"
