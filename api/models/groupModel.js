@@ -31,6 +31,22 @@ export async function createGroupWithMembers(name, description, ownerId) {
     }
 }
 
+export async function getAllGroups() {
+    const client = await pool.connect();
+    try {
+        const result = await client.query('SELECT * FROM groups');
+        return result.rows;
+    } finally {
+        client.release();
+    }
+}
+
+export async function searchGroups(searchTerm) {
+
+  const result = await pool.query('SELECT * FROM groups WHERE LOWER(name) LIKE LOWER($1) ORDER BY name ASC', [`%${searchTerm}%`]);
+  return result.rows;
+}
+
 export async function getGroupByGroupId(groupId) {
     const client = await pool.connect();
     try {
