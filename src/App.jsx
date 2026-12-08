@@ -12,7 +12,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import Container from 'react-bootstrap/Container'
 import Row from 'react-bootstrap/Row'
 import Col from 'react-bootstrap/Col'
-import { AuthProvider } from './components/Authprovider/Authprovider'
+import { useAuth } from './components/Authprovider/Authprovider'
 import Profilepage from './components/home/profilepage/Profilepage'
 import GroupsPage from './pages/GroupsPage'
 
@@ -23,7 +23,7 @@ function App() {
   const [groupSuccessMessage, setGroupSuccessMessage] = useState('');
   const [groupsRefreshTrigger, setGroupsRefreshTrigger] = useState(0);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-  const [user, setUser] = useState(null);
+  const { user, logout } = useAuth();
   const [loginMode, setLoginMode] = useState('login');
   const [showProfile, setShowProfile] = useState(false);
 
@@ -32,34 +32,18 @@ function App() {
     setShowLogin(true);
   };
 
-  const handleLogin = (userData) => {
-    setUser(userData);
+  const handleLogin = () => {
     setShowLogin(false);
   }
 
-  // Temporary logout
   const handleLogout = async () => {
-    try {
-      const response = await fetch('/api/auth/logout', {
-        method: 'POST',
-        credentials: 'include'
-      });
-
-      if (!response.ok) {
-        throw new Error('Logout failed.');
-      }
-
-      setUser(null);
-      window.location.reload(true);
-    } catch (error) {
-      console.error('Logout error:', error);
-    }
+    await logout();
   };
+
 
   return (
     <div className="outer-container">
       <Container fluid="xl" className="app-content d-flex flex-column min-vh-100">
-        <AuthProvider>
           <Row>
             <Col>
               <Navbar
@@ -116,7 +100,21 @@ function App() {
                   element={
                     user
                       ? <Profilepage user={user} />
-                      : <p className="profilepage-error">Kirjaudu sisään nähdäksesi profiilisi.</p>
+                      : (
+                      <div className="container py-5 mt-5">
+                        <div className="card text-center shadow-sm">
+                          <div className="card-body">
+                            <h4 className="card-title">
+                              Kirjautuminen vaaditaan
+                            </h4>
+
+                            <p className="card-text">
+                              Kirjaudu sisään nähdäksesi profiilisi.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    )
                   }
                 />
 
@@ -159,7 +157,6 @@ function App() {
               }}
             />
           )}
-        </AuthProvider>
       </Container>
       <Footer />
     </div>

@@ -36,7 +36,7 @@ function GroupSite({user}) {
     }
 
     return (
-        <div className="container py-4">
+        <div className="container py-4 mt-5">
             <GroupHeader group={group} groupId={groupId} isMember={isMember}/>
             <GroupNavigation activeSection={activeSection} setActiveSection={setActiveSection} isMember={isMember}/>
             {activeSection === 'home' && isMember && (
