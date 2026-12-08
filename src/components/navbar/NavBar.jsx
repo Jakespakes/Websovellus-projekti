@@ -62,8 +62,9 @@ export default function NavBar({
 
             {user ? (
               <div className="profile-button d-flex align-items-center gap-2">
-                <Button variant="outline-light" onClick={() => navigate('/groups')}>Ryhmät</Button>
-                <Button variant="outline-light" onClick={toggleProfilePage}>Tervetuloa, {user.username}</Button>
+                <Button className="desktop-groups" variant="outline-light" onClick={() => navigate('/groups')}>Ryhmät</Button>
+                <Button className="desktop-profile" variant="outline-light" onClick={toggleProfilePage}>Tervetuloa, {user.username}</Button>
+                <Button className="desktop-logout" variant="outline-light" onClick={onLogout}>Kirjaudu ulos</Button>
               </div>
             ) : (
               <Button className="desktop-login"
@@ -74,8 +75,8 @@ export default function NavBar({
               </Button>
             )}
             <Button className="menuButton" variant="outline-light" onClick={() => setShowMenu(true)}>
-              Menu
-            </Button>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-table-of-contents preview-icon"><path d="M16 5H3"/><path d="M16 12H3"/><path d="M16 19H3"/><path d="M21 5h.01"/><path d="M21 12h.01"/><path d="M21 19h.01"/></svg>
+            </Button> 
           </Nav>
 
         </div>
@@ -121,17 +122,24 @@ export default function NavBar({
 
             <>
               <Button
-                variant="link"
-                className="text-white text-decoration-none p-0"
+                variant="outline-light"
+                className="w-100 mb-3"
                 onClick={() => {
                   toggleProfilePage();
-
-                  setTimeout(() => {
-                    setShowMenu(false);
-                  }, 300);
+                  setShowMenu(false);
                 }}
               >
                 Tervetuloa, {user.username}
+              </Button>
+
+              <Button
+                className="w-100 mb-3"
+                onClick={() => {
+                  navigate('/groups');
+                  setShowMenu(false);
+                }}
+              >
+                Ryhmät
               </Button>
 
               <Button
