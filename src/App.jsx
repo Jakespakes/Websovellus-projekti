@@ -26,6 +26,7 @@ function App() {
   const { user, logout } = useAuth();
   const [loginMode, setLoginMode] = useState('login');
   const [showProfile, setShowProfile] = useState(false);
+  const [selectedSearchOption, setSelectedSearchOption] = useState("movies");
 
   const openLogin = (mode = 'login') => {
     setLoginMode(mode);
@@ -54,6 +55,7 @@ function App() {
                 onLogout={handleLogout}
                 setShowProfile={setShowProfile}
                 selectedSearchOption={selectedSearchOption}
+                setSelectedSearchOption={setSelectedSearchOption}
               />
             </Col>
           </Row>

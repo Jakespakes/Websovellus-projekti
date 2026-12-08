@@ -6,9 +6,18 @@ const useMovie = (id) => {
     const [error, setError] = useState('');
 
     useEffect(() => {
+        if (!id) {
+            setMovie(null);
+            setError('');
+            return;
+        }
+
         const fetchMovie = async () => {
             try {
-                const { data } = await axios.get(`/api/movies/id/${id}`);
+                const { data } = await axios.get('/api/movies/id', {
+                    params: { q: id }
+                });
+                
                 setMovie(data);
                 setError('');
             } catch(error) {

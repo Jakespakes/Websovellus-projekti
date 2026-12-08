@@ -20,9 +20,23 @@ export const getPopularMovies = async () => {
 
 export const searchMovies = async (query) => {
     const response = await fetch(
-        `https://api.themoviedb.org/3/search/movie?query=${query}`, 
+        `https://api.themoviedb.org/3/search/movie?query=${query}`,
         {headers});
     
+    if (!response.ok) {
+        const error = new Error(`Movie API returned ${response.status}`);
+        error.status = 502;
+        throw error;
+    }
+
+    return response.json();
+}
+
+export const getMovieById = async (id) => {
+    const response = await fetch(
+        `https://api.themoviedb.org/3/movie/${id}`,
+        {headers});
+
     if (!response.ok) {
         const error = new Error(`Movie API returned ${response.status}`);
         error.status = 502;
@@ -44,12 +58,12 @@ export const searchPerson = async (query) => {
     }
 
     const result = await response.json();
-    return result.results;
+    return result;
 }
 
 export const searchGenres = async (query) => {
     const response = await fetch(
-        `https://api.themoviedb.org/3/discover/movie?with_genres=${genre.id}`,
+        `https://api.themoviedb.org/3/discover/movie?with_genres=${query}`,
         {headers});
 
     if (!response.ok) {

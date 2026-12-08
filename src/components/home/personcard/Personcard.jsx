@@ -2,10 +2,10 @@ import { useState } from "react"
 import Personmodal from "./Personmodal";
 export default function Personcard({ data, knownFor }) {
     const [selectedPerson, setSelectedPerson] = useState(null)
+
     const handlePersonClick = (person) => {
         console.log(person)
         setSelectedPerson(person)
-        
     }
 
     return (

@@ -15,14 +15,14 @@ export default function NavBar({
   onLoginClick,
   user,
   onLogout,
-  selectedSearchOption
+  selectedSearchOption,
+  setSelectedSearchOption
 }) {
   const navigate = useNavigate();
   const location = useLocation();
 
   const [showMenu, setShowMenu] = useState(false);
-  const [selectedSearchOption, setSelectedSearchOption] = useState("movies");
-
+  
   const searchOptions = [
     ["movies", "Elokuvat"],
     ["persons", "Henkilöt"],
@@ -41,9 +41,7 @@ export default function NavBar({
     </Link>
 
       <Container>
-
         <div className="navbar-content d-flex align-items-center w-100">
-
           <form
             className="search-content d-flex gap-2 align-items-center flex-grow-1"
             onSubmit={(e) => e.preventDefault()}
@@ -84,7 +82,6 @@ export default function NavBar({
           </form>
 
           <Nav className="ms-auto">
-
             {user ? (
               <div className="profile-button d-flex align-items-center gap-2">
                 <Button className="desktop-groups" variant="outline-light" onClick={() => navigate('/groups')}>Ryhmät</Button>
@@ -103,31 +100,23 @@ export default function NavBar({
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-table-of-contents preview-icon"><path d="M16 5H3"/><path d="M16 12H3"/><path d="M16 19H3"/><path d="M21 5h.01"/><path d="M21 12h.01"/><path d="M21 19h.01"/></svg>
             </Button> 
           </Nav>
-
         </div>
       </Container>
+
       <Offcanvas
         className="navbar-menu"
         show={showMenu}
         onHide={() => setShowMenu(false)}
         placement="end"
       >
-
         <Offcanvas.Header closeButton>
-
           <Offcanvas.Title className="navbar-offcanvas-title">
             Profile Menu
           </Offcanvas.Title>
-
         </Offcanvas.Header>
-
         <Offcanvas.Body className="Mobile-menu-body">
-
           {!user ? (
-
             <>
-
-
               <Button
                 className="Mobile-login-button"
                 onClick={() => {
@@ -140,11 +129,8 @@ export default function NavBar({
               >
                 Kirjaudu sisään
               </Button>
-
             </>
-
           ) : (
-
             <>
               <Button
                 variant="outline-light"
@@ -156,7 +142,6 @@ export default function NavBar({
               >
                 Tervetuloa, {user.username}
               </Button>
-
               <Button
                 className="w-100 mb-3"
                 onClick={() => {
@@ -174,13 +159,9 @@ export default function NavBar({
                 Kirjaudu ulos
               </Button>
             </>
-
           )}
-
         </Offcanvas.Body>
-
       </Offcanvas>
-
     </BsNavbar >
   );
 }
