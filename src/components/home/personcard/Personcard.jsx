@@ -1,31 +1,47 @@
 import { useState } from "react"
 import Personmodal from "./Personmodal";
+import Carousel from 'react-bootstrap/Carousel';
+
 export default function Personcard({ data, knownFor }) {
     const [selectedPerson, setSelectedPerson] = useState(null)
+    const [index, setIndex] = useState(0);
+
+    const handleSelect = (selectedIndex) => {
+        setIndex(selectedIndex);
+    };
 
     const handlePersonClick = (person) => {
-        console.log(person)
         setSelectedPerson(person)
     }
 
     return (
         <>
-            <section>
-                {data.map((person) => (
-                    <div key={person.id} className="personcard">
-                        {person.profile_path ? (
-                            <img src={`https://image.tmdb.org/t/p/w500${person.profile_path}`}
-                                onClick={() => handlePersonClick(person)}
-                            />
-                        ) : (
-                            <p className="no-profile">Kuvaa ei saatavilla</p>
-                        )}
-                        <div className="person-details">
-                            <h2 className="person-name" onClick={() => handlePersonClick(person)}>{person.original_name}</h2>
+            <Carousel activeIndex={index} onSelect={handleSelect} className="pb-5">
+            {data.map((person) => (
+                <Carousel.Item key={person.id}>
+                    {person.profile_path ? (
+                        <img
+                            className="d-block mx-auto w-25 img-fluid"
+                            src={`https://image.tmdb.org/t/p/w500${person.profile_path}`}
+                            alt={`${person.original_name} profile`}
+                            onClick={() => handlePersonClick(person)}
+                        />
+                    ) : (
+                        <div
+                            className="d-flex mx-auto w-25 align-items-center justify-content-center bg-dark text-white text-center"
+                            style={{ aspectRatio: "2 / 3" }}
+                            role="img"
+                            aria-label="Kuvaa ei saatavilla"
+                        >
+                            Kuvaa ei saatavilla
                         </div>
-                    </div>
-                ))}
-            </section>
+                    )}
+                        <Carousel.Caption onClick={() => handlePersonClick(person)}>
+                            {person.original_name}
+                        </Carousel.Caption>
+                </Carousel.Item>
+            ))}
+            </Carousel>
 
             {selectedPerson && (
                 <Personmodal

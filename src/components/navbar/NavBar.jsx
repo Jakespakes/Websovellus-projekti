@@ -30,6 +30,10 @@ export default function NavBar({
     ["date", "Vuosiluku"]
   ];
 
+  const selectedOptionLabel =
+    searchOptions.find(([option]) => option === selectedSearchOption)?.[1]
+    ?? "Valitse suodatin";
+
   function toggleProfilePage() {
     navigate(location.pathname === '/profile' ? '/' : '/profile');
   }
@@ -55,7 +59,7 @@ export default function NavBar({
             />
             <Dropdown autoClose="outside">
               <Dropdown.Toggle id="search-type-dropdown" type="button">
-                Haku vaihtoehdot
+                {selectedOptionLabel}
               </Dropdown.Toggle>
               <Dropdown.Menu className="search-filter-menu">
                 {searchOptions.map(([filter, label]) => (
