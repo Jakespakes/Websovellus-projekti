@@ -1,10 +1,10 @@
 import "./NavBar.css";
-
 import BsNavbar from "react-bootstrap/Navbar";
 import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Button from "react-bootstrap/Button";
 import { useState } from "react";
+import { Link } from 'react-router-dom';
 import Offcanvas from "react-bootstrap/Offcanvas";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -30,15 +30,10 @@ export default function NavBar({
   }
 
   return (
-    <BsNavbar
-      variant="dark"
-      expand="md"
-      fixed="top"
-      className="movie-NavBar"
-    >
-      <a className="navbar-brand" href="/">
-        <img className="img-fluid" src="/leffapuntari_logo.png" alt="Home-button" />
-      </a>
+    <BsNavbar variant="dark" expand="md" fixed="top" className="movie-NavBar">
+     <Link className="navbar-brand" to="/">
+      <img className="img-fluid" src="/leffapuntari_logo.png" alt="Home-button"/>
+    </Link>
 
       <Container>
 
@@ -51,7 +46,7 @@ export default function NavBar({
 
             <input
               className="form-control"
-              placeholder="Etsi mitä vain"
+              placeholder="Hae elokuvia tai näyttelijöitä"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}

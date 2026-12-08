@@ -16,7 +16,6 @@
 .app-content {
   flex: 1 0 auto;
 }
-
 /*Used to change how main part of the window works, sets limits to where header, footer and sidebar are */
 /*.layout {
   display: grid;

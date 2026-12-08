@@ -7,6 +7,16 @@
     }
 }
 
+.profile-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: white;
+}
+
+.profile-card .card-title {
+    color: white;
+}
+
 .profile-page-movie-title {
     cursor: pointer;
 }
