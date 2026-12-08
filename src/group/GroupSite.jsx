@@ -16,7 +16,7 @@ function GroupSite({user}) {
     const { groupId } = useParams()
     const [activeSection, setActiveSection] = useState('home')
     const {group, loading, error, updateGroup, deleteGroup, transferOwnership, savingGroup, deleting} = useGroupData(groupId);
-    const {members, removeMember, updateMemberRole} = useGroupMembers(groupId);
+    const {members, removeMember, updateMemberRole, leaveGroup} = useGroupMembers(groupId);
     const isMember = members.some(member => member.id === user?.id);
 
     if (loading) {
@@ -54,7 +54,8 @@ function GroupSite({user}) {
                 group={group} 
                 removeMember={removeMember}
                 updateMemberRole={updateMemberRole}
-                transferOwnership={transferOwnership}/>
+                transferOwnership={transferOwnership}
+                leaveGroup={leaveGroup}/>
                 )
             }
             {activeSection === 'chat' && isMember && (
