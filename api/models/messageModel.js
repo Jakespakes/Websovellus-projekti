@@ -27,7 +27,7 @@ export async function getMessageById(messageId){
 }
 
 export async function updateMessage(messageId, content){
-    const result = await pool.query("UPDATE messages SET content = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2 RETURNING *",
+    const result = await pool.query(`WITH updated_message AS (UPDATE messages SET content = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2 RETURNING *) SELECT updated_message.*, users.username FROM updated_message JOIN users ON users.id = updated_message.user_id`,
     [content, messageId]);
     return result.rows[0];
 }
