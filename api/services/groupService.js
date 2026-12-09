@@ -9,7 +9,8 @@ import {
     updateOwnedGroup, 
     createJoinRequest, 
     getJoinRequestsByGroupId, 
-    getJoinRequestsById, 
+    getJoinRequestsById,
+    getPendingJoinRequest,
     processJoinRequest,
     getGroupMembersByGroupId,
     removeMember,
@@ -94,17 +95,24 @@ export async function deleteOwnedGroup(groupId, userId) {
 }
 
 export async function sendJoinRequest(groupId, userId){
+  const userGroups = await getGroupsByUserId(userId);
+  const isMember = userGroups.find(group => group.id === Number(groupId));
 
-    const userGroups = await getGroupsByUserId(userId);
-    const isMember = userGroups.find(group => group.id === Number(groupId));
+  if (isMember){
+    const error = new Error('Olet jo ryhmän jäsen');
+    error.status = 409;
+    throw error;
+  }
 
-    if (isMember){
-        const error = new Error('Olet jo ryhmän jäsen');
-        error.status = 409;
-        throw error;
-    }
+  const existingRequest =await getPendingJoinRequest(groupId, userId);
 
-    return await createJoinRequest(groupId, userId);
+  if (existingRequest) {
+    const error = new Error('Olet jo lähettänyt liittymispyynnön tähän ryhmään');
+    error.status = 409;
+    throw error;
+  }
+
+  return await createJoinRequest(groupId, userId);
 }
 
 export async function getGroupJoinRequests(groupId, ownerId){
