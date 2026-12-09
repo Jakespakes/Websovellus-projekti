@@ -13,7 +13,7 @@
 }
 
 .movie-NavBar .navbar-brand {
-  padding: 1.5rem;
+  padding: 1rem;
 }
 
 .movie-NavBar .navbar-brand img {
@@ -48,15 +48,15 @@
   .movie-NavBar {
     height: 4.5rem;
     min-height: 4.5rem;
-    padding: 0.25rem 0.75rem;
-  }
-
-  .movie-NavBar .navbar-brand {
     padding: 0.25rem 0.5rem;
   }
 
+  .movie-NavBar .navbar-brand {
+    padding: 0.25rem;
+  }
+
   .movie-NavBar .navbar-brand img {
-    max-height: 3rem;
+    max-height: 4rem;
   }
 
   .search-content {

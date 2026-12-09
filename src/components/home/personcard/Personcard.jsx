@@ -16,11 +16,11 @@ export default function Personcard({ data, knownFor }) {
 
     return (
         <>
-            <Carousel activeIndex={index} onSelect={handleSelect} className="pb-5">
+            <Carousel activeIndex={index} onSelect={handleSelect} className="person-carousel pb-5">
             {data.map((person) => (
                 <Carousel.Item key={person.id}>
                     {person.profile_path ? (
-                        <img
+                        <img 
                             className="d-block mx-auto w-25 img-fluid"
                             src={`https://image.tmdb.org/t/p/w500${person.profile_path}`}
                             alt={`${person.original_name} profile`}
@@ -36,9 +36,13 @@ export default function Personcard({ data, knownFor }) {
                             Kuvaa ei saatavilla
                         </div>
                     )}
-                        <Carousel.Caption onClick={() => handlePersonClick(person)}>
+                        <button
+                            type="button"
+                            className="person-name"
+                            onClick={() => handlePersonClick(person)}
+                        >
                             {person.original_name}
-                        </Carousel.Caption>
+                        </button>
                 </Carousel.Item>
             ))}
             </Carousel>
