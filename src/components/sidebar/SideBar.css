@@ -1,11 +1,11 @@
 .SideBar {
   position: fixed;
-  width: 7rem;
-  height: calc(100vh - 70px);
+  width: 6rem;
+  height: calc(100vh - 5.7rem);
   left: 0;
-  top: 5.3rem;
+  top: 5.7rem;
+  z-index: 1020;
   background-color: #140527;
-  border-right: 1px solid #01e1fef9;
   transition: width 0.3s ease;
   overflow: hidden;
 }
@@ -19,9 +19,8 @@
   height: 4.4rem;
   margin: 0;
   padding: 0.25rem;
-  color: #0ad8f3;
+  color: white;
   background-color: #23094c;
-  border: 1px solid #0ad8f3;
   border-radius: 0.35rem;
   transform: translateY(-50%);
   writing-mode: vertical-rl;
@@ -51,7 +50,7 @@
 
 /*Mobile sidebar*/
 .mobile-SideBar.offcanvas {
-  --bs-offcanvas-width: 55vw;
+  --bs-offcanvas-width: min(20rem, 85vw);
   background-color: #140527;
 }
 
@@ -61,6 +60,19 @@
   width: 15.2rem;
   background-color: #23094c;
 
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .SideBar {
+    width: 4.5rem;
+    height: calc(100vh - 4.5rem);
+    top: 4.5rem;
+  }
+
+  .SideBar:hover,
+  .SideBar.is-pinned-open {
+    width: 12rem;
+  }
 }
 
 .SideBar:hover .sidebar-card,
@@ -73,7 +85,7 @@
   display: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 991px) {
 
   .mobile-footer {
 

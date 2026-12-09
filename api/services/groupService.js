@@ -1,5 +1,7 @@
 import {
     createGroupWithMembers, 
+    getAllGroups,
+    searchGroups,
     getGroupsByUserId, 
     getOwnedGroupsByUserId, 
     deleteGroup, 
@@ -7,7 +9,8 @@ import {
     updateOwnedGroup, 
     createJoinRequest, 
     getJoinRequestsByGroupId, 
-    getJoinRequestsById, 
+    getJoinRequestsById,
+    getPendingJoinRequest,
     processJoinRequest,
     getGroupMembersByGroupId,
     removeMember,
@@ -24,13 +27,20 @@ export async function createNewGroup(name, description, ownerId) {
 
     // Tarkistetaan, että ryhmän nimi on kelvollinen (esim. ei tyhjä ja vähintään 3 merkkiä pitkä)
     if (!trimmedName) {
-        throw new Error('Group name is required');
+        throw new Error('Anna kelvollinen ryhmän nimi');
     }
     if (trimmedName.length < 3) {
-        throw new Error('Group name must be at least 3 characters long');
+        throw new Error('Ryhmän nimessä täytyy olla vähintään 3 merkkiä');
     }
 
     return await createGroupWithMembers(trimmedName, trimmedDescription || null, ownerId);
+}
+
+export async function findGroups(searchTerm) {
+  if (!searchTerm?.trim()) {
+    return await getAllGroups();
+  }
+  return await searchGroups(searchTerm);
 }
 
 export async function getUserGroupsByUserId(userId) {
@@ -85,17 +95,24 @@ export async function deleteOwnedGroup(groupId, userId) {
 }
 
 export async function sendJoinRequest(groupId, userId){
+  const userGroups = await getGroupsByUserId(userId);
+  const isMember = userGroups.find(group => group.id === Number(groupId));
 
-    const userGroups = await getGroupsByUserId(userId);
-    const isMember = userGroups.find(group => group.id === Number(groupId));
+  if (isMember){
+    const error = new Error('Olet jo ryhmän jäsen');
+    error.status = 409;
+    throw error;
+  }
 
-    if (isMember){
-        const error = new Error('Olet jo ryhmän jäsen');
-        error.status = 409;
-        throw error;
-    }
+  const existingRequest =await getPendingJoinRequest(groupId, userId);
 
-    return await createJoinRequest(groupId, userId);
+  if (existingRequest) {
+    const error = new Error('Olet jo lähettänyt liittymispyynnön tähän ryhmään');
+    error.status = 409;
+    throw error;
+  }
+
+  return await createJoinRequest(groupId, userId);
 }
 
 export async function getGroupJoinRequests(groupId, ownerId){
@@ -142,27 +159,73 @@ export async function getGroupMembers(groupId){
     return await getGroupMembersByGroupId(groupId);
 }
 
-export async function removeGroupMember(groupId, userIdToRemove, ownerId){
-    const ownedGroups = await getOwnedGroupsByUserId(ownerId);
-    const group = ownedGroups.find(group => group.id === Number(groupId));
+export async function removeGroupMember(groupId, userIdToRemove, currentUserId){
+    const group = await getGroupByGroupId(groupId);
 
-    // Tarkistetaan oikeus poistaa jäseniä
     if (!group) {
-        const error = new Error('Vain ryhmän omistaja voi poistaa jäseniä');
+        const error = new Error('Ryhmää ei löytynyt');
+        error.status = 404;
+        throw error;
+    }
+
+    // Käyttäjä poistuu itse ryhmästä
+
+    if (Number(currentUserId) === Number(userIdToRemove)) {
+
+    if (group.owner_id === Number(currentUserId)) {
+      const error = new Error('Ryhmän omistaja ei voi poistua ryhmästä. Siirrä ensin omistajuus toiselle jäsenelle.');
+      error.status = 409;
+      throw error;
+    }
+
+    return await removeMember(groupId, userIdToRemove);
+    }
+
+    const currentMember = await getGroupMember(groupId, currentUserId);
+
+    if (!currentMember) {
+        const error = new Error('Et ole ryhmän jäsen');
         error.status = 403;
         throw error;
     }
 
-    // Estetään omistajan poisto ryhmästä
-    if (Number(userIdToRemove) === group.owner_id){
-        const error = new Error('Ryhmän omistajaa ei voi poistaa ryhmästä. Siirrä ensin omistajuus toiselle jäsenelle');
+    const targetMember = await getGroupMember(groupId, userIdToRemove);
+
+    if (!targetMember) {
+        const error = new Error('Jäsentä ei löytynyt');
+        error.status = 404;
+        throw error;
+    }
+
+    const isOwner = group.owner_id === Number(currentUserId);
+
+    const isAdmin = currentMember.role === 'admin';
+
+    // Ei oikeuksia
+
+    if (!isOwner && !isAdmin) {
+        const error = new Error('Ei oikeuksia poistaa jäseniä');
+        error.status = 403;
+        throw error;
+    }
+
+    // Owneria ei voi poistaa
+
+    if (Number(userIdToRemove) === group.owner_id) {
+        const error = new Error('Ryhmän omistajaa ei voi poistaa ryhmästä');
         error.status = 409;
         throw error;
     }
 
-    const member = await removeMember(groupId, userIdToRemove);
+    // Admin ei voi poistaa toista adminia
 
-    return member;
+    if (isAdmin && !isOwner && targetMember.role === 'admin') {
+        const error = new Error('Admin ei voi poistaa toista adminia');
+        error.status = 403;
+        throw error;
+    }
+
+    return await removeMember(groupId, userIdToRemove);
 }
 
 export async function changeMemberRole(groupId, userId, role, ownerId){

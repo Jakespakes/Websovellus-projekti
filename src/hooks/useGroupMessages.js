@@ -18,7 +18,7 @@ export default function useGroupMessages(groupId) {
             setMessages(current => current.filter( message => message.id !== Number(messageId)));
         });
         socket.on('message-updated', updatedMessage => {
-        setMessages(current => current.map(message => message.id === updatedMessage.id ? updatedMessage : message));
+        setMessages(current => current.map(message => message.id === updatedMessage.id ? { ...message, ...updatedMessage } : message));
         });
         return () => {
             socket.off('new-message');

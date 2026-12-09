@@ -50,7 +50,7 @@ export default function SideBar({
         <>
             {/* Desktop sidebar */}
 
-            <aside className={`SideBar d-none d-md-block${isPinnedOpen ? " is-pinned-open" : ""}`}>
+            <aside className={`SideBar d-none d-lg-block${isPinnedOpen ? " is-pinned-open" : ""}`}>
                 <button
                     type="button"
                     className="sidebar-toggle"
@@ -58,7 +58,9 @@ export default function SideBar({
                     aria-pressed={isPinnedOpen}
                     onClick={() => setIsPinnedOpen((pinned) => !pinned)}
                 >
-                    OPEN
+                  
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevrons-right preview-icon"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
+
                 </button>
 
                 {!user ? (

@@ -16,7 +16,6 @@
 .app-content {
   flex: 1 0 auto;
 }
-
 /*Used to change how main part of the window works, sets limits to where header, footer and sidebar are */
 /*.layout {
   display: grid;
@@ -53,6 +52,14 @@ header {
   z-index: 100;
 }
 
+.main-layout {
+  min-width: 0;
+}
+
+.content {
+  min-width: 0;
+}
+
 .success-notification {
   position: fixed;
   top: 20px;
@@ -63,6 +70,24 @@ header {
   border: 1px solid #c3e6cb;
   border-radius: 8px;
   z-index: 1000;
+}
+
+@media (min-width: 992px) {
+  .main-layout {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+
+  .main-layout > .col {
+    width: auto;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .main-layout {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 768px) {

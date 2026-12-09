@@ -17,8 +17,10 @@
 }
 
 .personcard {
-    text-align: center;
-
+    background: linear-gradient(120deg,
+        #35156d 10%,
+        #05D1FF 250%);
+    
     img {
         width: 10rem;
     }

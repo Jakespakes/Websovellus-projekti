@@ -10,7 +10,10 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     const fetchUser = async () => {
         try {
-            const response = await axios.get('/api/auth/profile');
+            const response = await axios.get('/api/auth/profile',
+              {
+            withCredentials: true
+            });
             setUser(response.data.user ?? response.data);
         } catch (err) {
             setUser(null);
@@ -30,6 +33,7 @@ export function AuthProvider({ children }) {
     );
 
     setUser(response.data.user);
+    console.log(response.data.user)
     return response.data;
   }
 
@@ -44,7 +48,11 @@ export function AuthProvider({ children }) {
   }
 
   async function logout() {
-    await axios.post('/api/auth/logout');
+    await axios.post('/api/auth/logout', 
+      {},
+      {
+        withCredentials: true
+      });
     setUser(null);
   }
 
