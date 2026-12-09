@@ -7,23 +7,32 @@ import { useState } from "react";
 import { Link } from 'react-router-dom';
 import Offcanvas from "react-bootstrap/Offcanvas";
 import { useLocation, useNavigate } from "react-router-dom";
+import Dropdown from "react-bootstrap/Dropdown";
 
 export default function NavBar({
   searchQuery,
   setSearchQuery,
   onLoginClick,
   user,
-  onLogout
+  onLogout,
+  selectedSearchOption,
+  setSelectedSearchOption
 }) {
   const navigate = useNavigate();
   const location = useLocation();
 
-
   const [showMenu, setShowMenu] = useState(false);
+  
+  const searchOptions = [
+    ["movies", "Elokuvat"],
+    ["persons", "Henkilöt"],
+    ["genres", "Genret"],
+    ["date", "Vuosiluku"]
+  ];
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-  };
+  const selectedOptionLabel =
+    searchOptions.find(([option]) => option === selectedSearchOption)?.[1]
+    ?? "Valitse suodatin";
 
   function toggleProfilePage() {
     navigate(location.pathname === '/profile' ? '/' : '/profile');
@@ -36,14 +45,11 @@ export default function NavBar({
     </Link>
 
       <Container>
-
         <div className="navbar-content d-flex align-items-center w-100">
-
           <form
-            className="search-content d-flex gap-2 align-items-center flex-wrap flex-grow-1"
-            onSubmit={handleSubmit}
+            className="search-content d-flex gap-2 align-items-center flex-grow-1"
+            onSubmit={(e) => e.preventDefault()}
           >
-
             <input
               className="form-control"
               placeholder="Hae elokuvia tai näyttelijöitä"
@@ -51,10 +57,35 @@ export default function NavBar({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
+            <Dropdown autoClose="outside">
+              <Dropdown.Toggle id="search-type-dropdown" type="button">
+                {selectedOptionLabel}
+              </Dropdown.Toggle>
+              <Dropdown.Menu className="search-filter-menu">
+                {searchOptions.map(([filter, label]) => (
+                  <div className="search-filter-option" key={filter}>
+                    <input
+                      className="form-check-input"
+                      type="checkbox"
+                      id={filter}
+                      checked={selectedSearchOption === filter}
+                      onChange={(e) => setSelectedSearchOption(
+                        e.target.checked ? filter : null
+                      )}
+                    />
+                    <label
+                      className="form-check-label"
+                      htmlFor={filter}
+                    >
+                      {label}
+                    </label>
+                  </div>
+                ))}
+              </Dropdown.Menu>
+            </Dropdown>
           </form>
 
           <Nav className="ms-auto">
-
             {user ? (
               <div className="profile-button d-flex align-items-center gap-2">
                 <Button className="desktop-groups" variant="outline-light" onClick={() => navigate('/groups')}>Ryhmät</Button>
@@ -73,31 +104,23 @@ export default function NavBar({
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-table-of-contents preview-icon"><path d="M16 5H3"/><path d="M16 12H3"/><path d="M16 19H3"/><path d="M21 5h.01"/><path d="M21 12h.01"/><path d="M21 19h.01"/></svg>
             </Button> 
           </Nav>
-
         </div>
       </Container>
+
       <Offcanvas
         className="navbar-menu"
         show={showMenu}
         onHide={() => setShowMenu(false)}
         placement="end"
       >
-
         <Offcanvas.Header closeButton>
-
           <Offcanvas.Title className="navbar-offcanvas-title">
             Profile Menu
           </Offcanvas.Title>
-
         </Offcanvas.Header>
-
         <Offcanvas.Body className="Mobile-menu-body">
-
           {!user ? (
-
             <>
-
-
               <Button
                 className="Mobile-login-button"
                 onClick={() => {
@@ -110,11 +133,8 @@ export default function NavBar({
               >
                 Kirjaudu sisään
               </Button>
-
             </>
-
           ) : (
-
             <>
               <Button
                 variant="outline-light"
@@ -125,6 +145,15 @@ export default function NavBar({
                 }}
               >
                 Tervetuloa, {user.username}
+              </Button>
+              <Button
+                className="w-100 mb-3"
+                onClick={() => {
+                  navigate('/groups');
+                  setShowMenu(false);
+                }}
+              >
+                Ryhmät
               </Button>
 
               <Button
@@ -144,13 +173,9 @@ export default function NavBar({
                 Kirjaudu ulos
               </Button>
             </>
-
           )}
-
         </Offcanvas.Body>
-
       </Offcanvas>
-
     </BsNavbar >
   );
 }

@@ -3,15 +3,44 @@ import axios from 'axios'
 import Moviecard from './moviecard/Moviecard.jsx'
 import Personcard from './personcard/Personcard.jsx'
 import "./Home.css"
-import Container from 'react-bootstrap/Container'
+import useFetchGenres from '../../hooks/useFetchGenres.js'
+import useFetchMovies from '../../hooks/useFetchMovies.js'
+import useFetchPersons from '../../hooks/useFetchPersons.js'
+import useFetchYear from '../../hooks/useFetchYear.js'
 
-export default function Home({ searchQuery }) {
+export default function Home({ searchQuery, selectedSearchOption }) {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [searchedAnything, setSearchedAnything] = useState([]);
   const [genres, setGenres] = useState([]);
   const [showMovies, setShowMovies] = useState(false);
+  
+  // Find a match from the genres array with genreQuery
+  const selectedGenre = genres.find(
+    (genre) => genre.name.toLowerCase() === searchQuery.trim().toLowerCase()
+  );
+
+  const genreQuery = selectedSearchOption === "genres" ? selectedGenre?.id : null;
+  const { moviesByGenre, error: genreError } = useFetchGenres(genreQuery);
+
+  // When searching for movies process the query properly
+  const movieQuery = selectedSearchOption === "movies" ? searchQuery.trim() : null;
+  const { movies, error: movieError } = useFetchMovies(movieQuery);
+
+  // When searching for persons process the query properly
+  const personQuery = selectedSearchOption === "persons" ? searchQuery.trim() : null;
+  const { persons, error: personError } = useFetchPersons(personQuery);
+
+  // When searching for years process the query properly
+  const yearQuery = selectedSearchOption === "date" ? searchQuery.trim() : null;
+  const { movieByYear, error: yearError } = useFetchYear(yearQuery);
+
+  // Set error message if there is an error in search
+  const errorMessage = movieError?.message 
+    || genreError?.message 
+    || personError?.message 
+    || yearError?.message
+    || error;
 
   // useEffect for fetching genres through api
   useEffect(() => {
@@ -46,66 +75,53 @@ export default function Home({ searchQuery }) {
   useEffect(() => {
     fetchData()
   }, [])
-
-  const searchAnything = async () => {
-    if (searchQuery.trim().length < 3) {
-      setSearchedAnything([]);
-      return;
-    }
-
-    try {
-      setLoading(true);
-      setError("");
-
-      const response = await axios.get(`/api/movies/search?q=${searchQuery}`);
-      setSearchedAnything(response.data);
-    } catch(err) {
-      console.error(err);
-      setError("Haku epäonnistui");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  // useEffect to get searchquery and updating the searched movie array
-  // Timeout is for searching automatically without having the user to press enter
-  // after input is typed the async function searches through api with the input
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      searchAnything()
-    }, 1000)
-
-    return () => clearTimeout(timeout)
-  }, [searchQuery])
-
-  const movies = searchedAnything.filter(item => item.media_type === "movie");
-  const people = searchedAnything.filter(item => item.media_type === "person");
-
+ 
   if (loading) return <main><h1>Ladataan tietoja...</h1></main>;
 
   return (
     <div>
-
-      {error ? (
+      {errorMessage ? (
         <p className="message error" role="alert">
-          {error}
+          {errorMessage}
         </p>
       ) : null}
 
       {showMovies && (
         <>
-          <div className="searched-person-list">
-            <Personcard
-              data={people}
-            />
-          </div>
+          {selectedSearchOption === "persons" && (
+            <div className="searched-person-list">
+              <Personcard
+                data={persons}
+              />
+            </div>
+          )}
 
-          <div className="searched-movies-list">
-            <Moviecard
-              data={movies}
-              genres={genres}
-            />
-          </div>
+          {selectedSearchOption === "movies" && (
+            <div className="searched-movies-list">
+              <Moviecard
+                data={movies}
+                genres={genres}
+              />
+            </div>            
+          )}
+
+          {selectedSearchOption === "genres" && (
+            <div className="searched-movies-list">
+              <Moviecard
+                data={moviesByGenre}
+                genres={genres}
+              />
+            </div>
+          )}
+
+          {selectedSearchOption === "date" && (
+            <div className="searched-movies-list">
+              <Moviecard
+                data={movieByYear}
+                genres={genres}
+              />
+            </div>
+          )}
 
           <div className="movieList">
             <h1>Popular Movies</h1>
