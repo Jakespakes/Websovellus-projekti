@@ -113,9 +113,28 @@ export async function deleteGroup(groupId) {
 }
 
 export async function createJoinRequest(groupId, userId){
-    const result = await pool.query("INSERT INTO join_requests (group_id, user_id, status) VALUES ($1, $2, 'pending') RETURNING *",
+    const client = await pool.connect();
+    try { 
+        await client.query('BEGIN');
+    const result = await client.query("INSERT INTO join_requests (group_id, user_id, status) VALUES ($1, $2, 'pending') RETURNING *",
     [groupId, userId]);
-    return result.rows[0];
+
+    const joinRequest = result.rows[0];
+    await client.query('COMMIT');
+    return joinRequest;
+
+    } catch(error) {
+        await client.query('ROLLBACK');
+
+        if (error.code === '23505') { // PostgreSQL unique violation
+            const duplicateError = new Error('Olet jo lähettänyt liittymispyynnön tähän ryhmään');
+            duplicateError.status = 409; // Conflict
+            throw duplicateError;
+        }
+        throw error;
+    } finally {
+        client.release();
+    }
 }
 
 export async function getJoinRequestsByGroupId(groupId) {
@@ -123,6 +142,13 @@ export async function getJoinRequestsByGroupId(groupId) {
     "SELECT jr.id, jr.status, jr.created_at, u.id AS user_id, u.username, u.email FROM join_requests jr JOIN users u ON u.id = jr.user_id WHERE jr.group_id = $1 AND jr.status = 'pending' ORDER BY jr.created_at ASC",
     [groupId]);
     return result.rows;
+}
+
+export async function getPendingJoinRequest(groupId, userId) {
+  const result = await pool.query(`SELECT * FROM join_requests WHERE group_id = $1 AND user_id = $2 AND status = 'pending'`,
+    [groupId, userId]
+  );
+  return result.rows[0];
 }
 
 export async function getJoinRequestsById(requestId){

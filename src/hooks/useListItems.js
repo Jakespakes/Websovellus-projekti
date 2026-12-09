@@ -27,7 +27,6 @@ const useListItems = (id) => {
                     withCredentials: true
                 }
             );
-                console.log(data);
                 setListItems(data);
                 setError('');
             } catch(error) {

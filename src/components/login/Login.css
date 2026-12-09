@@ -76,14 +76,26 @@
 }
 
 .password-input-wrapper {
-    display: flex;
+    position: relative;
+    width: 100%;
 }
 
 .password-input-wrapper input {
-    flex: 1;
+    width: 100%;
+    padding-right: 44px;
 }
 
 .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: 0;
+    background: transparent;
     cursor: pointer;
 }
 

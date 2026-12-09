@@ -3,7 +3,7 @@ import BsNavbar from "react-bootstrap/Navbar";
 import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Button from "react-bootstrap/Button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from 'react-router-dom';
 import Offcanvas from "react-bootstrap/Offcanvas";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -22,7 +22,30 @@ export default function NavBar({
   const location = useLocation();
 
   const [showMenu, setShowMenu] = useState(false);
-  
+  const [input, setInput] = useState(searchQuery);
+
+  useEffect(() => {
+    setInput(searchQuery);
+  }, [searchQuery]);
+
+  // Timeout for search field
+  useEffect(() => {
+    if (input === searchQuery) {
+      return;
+    }
+
+    const id = setTimeout(() => {
+      setSearchQuery(input);
+    }, 1000);
+
+    return () => clearTimeout(id);
+  }, [input, searchQuery]);
+
+  function submitForm(e) {
+    e.preventDefault();
+    navigate("/");
+  }
+
   const searchOptions = [
     ["movies", "Elokuvat"],
     ["persons", "Henkilöt"],
@@ -48,14 +71,14 @@ export default function NavBar({
         <div className="navbar-content d-flex align-items-center w-100">
           <form
             className="search-content d-flex gap-2 align-items-center flex-grow-1"
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={submitForm}
           >
             <input
               className="form-control"
               placeholder="Hae elokuvia tai näyttelijöitä"
               type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
             />
             <Dropdown autoClose="outside">
               <Dropdown.Toggle id="search-type-dropdown" type="button">
