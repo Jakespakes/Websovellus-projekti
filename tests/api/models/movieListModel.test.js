@@ -1,15 +1,27 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-// Create the mock before vi.mock is evaluated.
-const mocks = vi.hoisted(() => ({
-    query: vi.fn()
-}))
+// Create mock functions before vi.mock is evaluated.
+const mocks = vi.hoisted(() => {
+    const clientQuery = vi.fn()
+    const release = vi.fn()
+
+    return {
+        query: vi.fn(),
+        clientQuery,
+        release,
+        connect: vi.fn().mockResolvedValue({
+            query: clientQuery,
+            release
+        })
+    }
+})
 
 // Replace the database connection with our mock.
 vi.mock('../../../api/models/db.js', () => ({
     pool: {
-        query: mocks.query
+        query: mocks.query,
+        connect: mocks.connect
     }
 }))
 
@@ -180,22 +192,43 @@ describe('movieListModel', () => {
     describe('addMovieToList', () => {
         it('adds a movie to a list and returns the added item', async () => {
             const item = { id: 1, list_id: 2, movie_id: 10, added_by: 1 }
-            mocks.query.mockResolvedValue({ rows: [item] })
+
+    // Mock the transaction queries in their execution order.
+            mocks.clientQuery
+                .mockResolvedValueOnce({}) // BEGIN
+                .mockResolvedValueOnce({ rows: [item] }) // INSERT
+                .mockResolvedValueOnce({}) // COMMIT
 
             const result = await addMovieToList(2, 10, 1)
 
             expect(result).toEqual(item)
-            expect(mocks.query).toHaveBeenCalledWith(
+
+            expect(mocks.connect).toHaveBeenCalled()
+
+            expect(mocks.clientQuery).toHaveBeenNthCalledWith(1, 'BEGIN')
+            expect(mocks.clientQuery).toHaveBeenNthCalledWith(
+                2,
                 expect.stringContaining('INSERT INTO movie_list_items'),
                 [2, 10, 1]
             )
+            expect(mocks.clientQuery).toHaveBeenNthCalledWith(3, 'COMMIT')
+
+            expect(mocks.release).toHaveBeenCalled()
         })
 
         it('throws an error when the database query fails', async () => {
-            mocks.query.mockRejectedValue(new Error('Database error'))
+            mocks.clientQuery
+                .mockResolvedValueOnce({}) // BEGIN
+            .mockRejectedValueOnce(new Error('Database error')) // INSERT
+            .mockResolvedValueOnce({}) // ROLLBACK
 
-            await expect(addMovieToList(2, 10, 1))
-                .rejects.toThrow('Database error')
+        await expect(addMovieToList(2, 10, 1))
+            .rejects.toThrow('Database error')
+
+        expect(mocks.clientQuery).toHaveBeenNthCalledWith(1, 'BEGIN')
+        expect(mocks.clientQuery).toHaveBeenNthCalledWith(3, 'ROLLBACK')
+
+        expect(mocks.release).toHaveBeenCalled()
         })
     })
 
