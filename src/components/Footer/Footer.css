@@ -1,6 +1,6 @@
 .BS-Footer {
     width: 100vw;
-    min-height: 4rem;
+    min-height: 3.5rem;
     background-color: #230174 !important;
     display: flex;
     justify-content: center;
@@ -20,30 +20,7 @@
     background: transparent !important;
 }
 
-.disclosures {
-    text-align: center;
-    font-size: 0.75rem;
-}
 
-.disclosures p {
-    margin-bottom: 0.25rem;
-}
-
-.tmdb-disclosure {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.tmdb-logo {
-    width: 2rem;
-    height: auto;
-    
-}
-
-.tmdb-disclosure p {
-    margin: 0;
-}
 
 @media (max-width: 768px) {
 
@@ -55,11 +32,11 @@
     }
 
     .movie-footer h3 {
-        font-size: 1rem;
+        font-size: 1.25rem;
     }
 
     .movie-footer p {
-        font-size: 0.8rem;
+        font-size: 0.6rem;
     }
 
 }

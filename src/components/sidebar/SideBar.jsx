@@ -58,8 +58,8 @@ export default function SideBar({
                     aria-pressed={isPinnedOpen}
                     onClick={() => setIsPinnedOpen((pinned) => !pinned)}
                 >
-                  
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevrons-right preview-icon"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevrons-right preview-icon"><path d="m6 17 5-5-5-5" /><path d="m13 17 5-5-5-5" /></svg>
 
                 </button>
 
@@ -140,6 +140,10 @@ export default function SideBar({
                     </Card>
 
                 )}
+                <div className="tmdb-disclosure">
+                    <img className="tmdb-logo" src="/TMDB_logo.svg" alt="TMDB-logo" />
+                    <p>This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p>
+                </div>
 
             </aside>
 

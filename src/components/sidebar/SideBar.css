@@ -1,5 +1,7 @@
 .SideBar {
   position: fixed;
+  display: flex;
+  flex-direction: column;
   width: 6rem;
   height: calc(100vh - 5.7rem);
   left: 0;
@@ -62,6 +64,39 @@
 
 }
 
+.disclosures {
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+.disclosures p {
+  margin-bottom: 0.25rem;
+}
+
+.SideBar .tmdb-disclosure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: #ffffff;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.SideBar .tmdb-logo {
+  width: 3rem;
+  height: auto;
+
+}
+
+.SideBar .tmdb-disclosure p {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
 @media (min-width: 992px) and (max-width: 1199px) {
   .SideBar {
     width: 4.5rem;
@@ -79,6 +114,11 @@
 .SideBar.is-pinned-open .sidebar-card {
   opacity: 1;
   pointer-events: auto;
+}
+
+.SideBar:hover .tmdb-disclosure,
+.SideBar.is-pinned-open .tmdb-disclosure {
+  opacity: 1;
 }
 
 .mobile-footer {
