@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { useParams, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import useMovie from '../hooks/useMovie';
 import axios from 'axios';
@@ -7,14 +7,35 @@ export default function SharedMovieListPage() {
 
   const { listId } = useParams();
   const [data, setData] = useState(null);
+  const location = useLocation();
+  const isSharedRoute = location.pathname.includes('/lists/share/');
 
   useEffect(() => {
     async function loadList() {
+    if (isSharedRoute) {
       const response = await axios.get(`/api/lists/share/${listId}`);
       setData(response.data);
+      } else {
+        const [listResponse, moviesResponse] = await Promise.all([axios.get(`/api/lists/${listId}`,
+            {
+              withCredentials: true
+            }
+          ),
+          axios.get(`/api/lists/${listId}/movies`,
+            {
+              withCredentials: true
+            }
+          )
+        ]);
+
+      setData({
+        list: listResponse.data,
+        movies: moviesResponse.data
+      });
+    }
     }
     loadList();
-  }, [listId]);
+  }, [listId, isSharedRoute]);
 
   function SharedMovieItem({ movieId }) {
 
