@@ -18,7 +18,7 @@ export async function createGroup(req, res, next) {
     try {
         const { name, description } = req.body;
         const group = await createNewGroup(name, description, req.user.id);
-        res.status(201).json({ message: 'Ryhmän luonti onnistui', group });
+        res.status(201).json({ message: 'Ryhmä luonti onnistui', group });
     } catch (error) {
 
         if (error.status) {

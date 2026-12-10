@@ -50,14 +50,31 @@ export async function getListByListId(listId, userId) {
     return list;
 }
 
+export async function getPublicListById(listId) {
+
+  const list = await getMovieListByListId(listId);
+
+  if (!list) {
+    const error = new Error('Listaa ei löytynyt');
+    error.status = 404;
+    throw error;
+  }
+
+  if (!list.is_public) {
+    const error = new Error('Lista ei ole julkinen');
+    error.status = 403;
+    throw error;
+  }
+
+  return list;
+}
+
 export async function getUserLists(userId) {
     const personalLists = await getMovieListsByUserId(userId);
     const groupLists = await getMovieListsByMemberUserId(userId);
 
     return {personalLists,groupLists};
 }
-
-
 
 export async function getGroupLists(groupId,userId) {
 
@@ -85,6 +102,26 @@ export async function getListMovies(listId, userId) {
     }
 
     return await getMovieListItems(listId);
+}
+
+export async function getPublicListWithMovies(listId) {
+  const list = await getMovieListByListId(listId);
+
+  if (!list) {
+    const error = new Error('Listaa ei löytynyt');
+    error.status = 404;
+    throw error;
+  }
+
+  if (!list.is_public) {
+    const error = new Error('Lista ei ole julkinen');
+    error.status = 403;
+    throw error;
+  }
+
+  const movies = await getMovieListItems(listId);
+
+  return {list, movies};
 }
 
 export async function userCanEditList(list, userId) {
