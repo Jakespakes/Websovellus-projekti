@@ -69,6 +69,20 @@ export default function useGroupMembers(groupId) {
         }
     }
 
+    async function leaveGroup(userId) {
+
+        try {
+            await axios.delete(`/api/groups/${groupId}/members/${userId}`,
+            {
+                withCredentials: true
+            }
+            );
+        } catch (error) {
+            console.error('Ryhmästä poistuminen epäonnistui', error);
+            throw error;
+            }
+        }
+
     return {
         members,
         loading,
@@ -76,7 +90,8 @@ export default function useGroupMembers(groupId) {
         isGroupMember,
         reloadMembers:loadMembers,
         removeMember,
-        updateMemberRole
+        updateMemberRole,
+        leaveGroup
     };
 }
 

@@ -5,7 +5,10 @@
     flex-direction: row;
     flex-wrap: nowrap;
 
-    width: min(100vw, 1500px);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     gap: 1rem;
     padding: 0.5rem;
 
@@ -39,9 +42,10 @@
 .moviecard img {
     display: block;
     cursor: pointer;
-    width: 135%;
-    padding-left: 2rem;
+    width: 100%;
+    max-width: 100%;
     padding-top: 1rem;
+    box-sizing: border-box;
 }
 
 .movie-details {

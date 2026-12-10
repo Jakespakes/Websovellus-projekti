@@ -16,6 +16,11 @@
   padding: 1.5rem;
 }
 
+.movie-NavBar .navbar-brand img {
+  max-height: 4rem;
+  width: auto;
+}
+
 .movie-NavBar>.container {
   flex: 1 1 0;
   width: auto;
@@ -34,8 +39,29 @@
 
 .search-content {
   flex: 1 1 15rem;
+  flex-wrap: nowrap;
   min-width: 0;
   max-width: 32rem;
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+  .movie-NavBar {
+    height: 4.5rem;
+    min-height: 4.5rem;
+    padding: 0.25rem 0.75rem;
+  }
+
+  .movie-NavBar .navbar-brand {
+    padding: 0.25rem 0.5rem;
+  }
+
+  .movie-NavBar .navbar-brand img {
+    max-height: 3rem;
+  }
+
+  .search-content {
+    max-width: 24rem;
+  }
 }
 
 .disabled {
@@ -63,7 +89,7 @@
     height: auto;
   }
 
-  .desktop-login {
+  .desktop-login, .desktop-logout, .desktop-groups, .desktop-profile {
     display: none !important;
   }
 

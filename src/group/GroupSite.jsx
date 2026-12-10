@@ -16,7 +16,7 @@ function GroupSite({user}) {
     const { groupId } = useParams()
     const [activeSection, setActiveSection] = useState('home')
     const {group, loading, error, updateGroup, deleteGroup, transferOwnership, savingGroup, deleting} = useGroupData(groupId);
-    const {members, removeMember, updateMemberRole} = useGroupMembers(groupId);
+    const {members, removeMember, updateMemberRole, leaveGroup} = useGroupMembers(groupId);
     const isMember = members.some(member => member.id === user?.id);
 
     if (loading) {
@@ -36,14 +36,14 @@ function GroupSite({user}) {
     }
 
     return (
-        <div className="container py-4">
+        <div className="container py-4 mt-5">
             <GroupHeader group={group} groupId={groupId} isMember={isMember}/>
             <GroupNavigation activeSection={activeSection} setActiveSection={setActiveSection} isMember={isMember}/>
-            {activeSection === 'home' && (
+            {activeSection === 'home' && isMember && (
                 <GroupReviews groupId={groupId}/>
                 )
             }
-            {activeSection === 'lists' && (
+            {activeSection === 'lists' && isMember && (
                 <GroupMovieLists groupId={groupId}/>
                 )
             }
@@ -54,14 +54,15 @@ function GroupSite({user}) {
                 group={group} 
                 removeMember={removeMember}
                 updateMemberRole={updateMemberRole}
-                transferOwnership={transferOwnership}/>
+                transferOwnership={transferOwnership}
+                leaveGroup={leaveGroup}/>
                 )
             }
             {activeSection === 'chat' && isMember && (
                 <GroupChat groupId={groupId} user={user} members={members} group={group}/>
                 )
             }
-            {activeSection === 'management' && (
+            {activeSection === 'management' && isMember && (
                 <GroupManagement
                         group={group}
                         updateGroup={updateGroup}

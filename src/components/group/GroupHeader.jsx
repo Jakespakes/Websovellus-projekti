@@ -4,7 +4,7 @@ function GroupHeader({group, groupId, isMember}) {
     const {sendingJoinRequest, joinRequestFeedback, error, sendJoinRequest} = useJoinGroup(groupId);
 
     return (
-        <div className="card text-white mb-4 border-0" style={{ background: 'linear-gradient(135deg,#35116b,#140527)'}}>
+        <div className="card text-white mb-4 border-0 mt-5" style={{ background: 'linear-gradient(135deg,#35116b,#140527)'}}>
             <div className="card-body">
                 <h1>{group?.name ?? 'Ladataan...'}</h1>
                 <p>{group?.description ?? 'Ladataan...'}</p>

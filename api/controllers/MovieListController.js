@@ -1,8 +1,10 @@
 import { 
     getListByListId,
+    getPublicListById,
     getUserLists,
     getGroupLists,
-    getListMovies, 
+    getListMovies,
+    getPublicListWithMovies,
     createPersonalList, 
     createGroupList, 
     addMovie,
@@ -20,6 +22,15 @@ export async function getMovieList(req, res,next) {
     }
 }
 
+export async function getPublicMovieList(req, res, next) {
+  try {
+    const data = await getPublicListWithMovies(req.params.id);
+    res.json(data);
+
+  } catch (error) {
+    next(error);
+  }
+}
 export async function getAllUserMovieLists(req, res, next) {
 
     try {
