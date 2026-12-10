@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="BS-Footer">
       <Container className="movie-footer">
 
-          <h3>Movie Database</h3>
+          <h3>Leffapuntari</h3>
           <p>© 2026 Kaikki oikeudet pidätetään.</p>
 
       </Container>

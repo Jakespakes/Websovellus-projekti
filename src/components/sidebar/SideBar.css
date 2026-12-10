@@ -85,34 +85,7 @@
   display: none;
 }
 
-@media (max-width: 991px) {
 
-  .mobile-footer {
-
-    display: flex;
-
-    position: fixed;
-
-    bottom: 0;
-    left: 0;
-
-    width: 100%;
-
-    z-index: 9999;
-
-    background-color: #23094c;
-  }
-
-  .sidebar-card {
-    opacity: 1;
-    display: auto;
-  }
-
-  .navbar-offcanvas-title {
-    background-color: #140527;
-  }
-
-}
 
 .Offcanvas {
   --bs-offcanvas-width: 55vw;

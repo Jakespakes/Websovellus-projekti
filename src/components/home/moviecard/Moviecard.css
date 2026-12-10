@@ -84,6 +84,7 @@
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 8;
+    line-clamp: 8;
     overflow: hidden;
     border-radius: 1rem;
     border: 2px solid black;

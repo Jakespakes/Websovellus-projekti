@@ -46,7 +46,7 @@
 
 @media (min-width: 769px) and (max-width: 1199px) {
   .movie-NavBar {
-    height: 4.5rem;
+    height: 4rem;
     min-height: 4.5rem;
     padding: 0.25rem 0.5rem;
   }
@@ -89,6 +89,14 @@
     height: auto;
   }
 
+  .movie-NavBar .navbar-brand {
+    padding: 0.5rem;
+  }
+
+  .movie-NavBar .navbar-brand img {
+    max-height: 3rem;
+  }
+
   .desktop-login, .desktop-logout, .desktop-groups, .desktop-profile {
     display: none !important;
   }
@@ -122,11 +130,6 @@
   .search-content {
     width: 20rem;
     max-width: 65%;
-  }
-
-  .navbar-brand img {
-    width: 3rem;
-    height: auto;
   }
 
 }
