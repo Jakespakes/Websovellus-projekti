@@ -20,6 +20,31 @@
     background: transparent !important;
 }
 
+.disclosures {
+    text-align: center;
+    font-size: 0.75rem;
+}
+
+.disclosures p {
+    margin-bottom: 0.25rem;
+}
+
+.tmdb-disclosure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tmdb-logo {
+    width: 2rem;
+    height: auto;
+    
+}
+
+.tmdb-disclosure p {
+    margin: 0;
+}
+
 @media (max-width: 768px) {
 
     .BS-Footer {

@@ -10,9 +10,9 @@ export default function Moviereview({ movie_id, onSubmit }) {
     const [rating, setRating] = useState(0)
     const [madeReview, setmadeReview] = useState(false)
     const { user, loading } = useAuth()
-    const {oldReview, error} = useFetchReview(movie_id)
+    const { oldReview, error } = useFetchReview(movie_id)
 
-    
+
 
     const handleSubmit = async (event) => {
         event.preventDefault()
