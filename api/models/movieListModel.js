@@ -40,9 +40,31 @@ export async function getMovieListItems(listId) {
 
 
 export async function addMovieToList(listId, movieId, addedBy) {
-    const result = await pool.query("INSERT INTO movie_list_items (list_id, movie_id, added_by) VALUES ($1, $2, $3) RETURNING *",
-    [listId, movieId, addedBy]);
-    return result.rows[0];
+    const client = await pool.connect();
+    try {
+        await client.query('BEGIN');
+
+        const result = await client.query("INSERT INTO movie_list_items (list_id, movie_id, added_by) VALUES ($1, $2, $3) RETURNING *",
+        [listId, movieId, addedBy]);
+
+        const addedMovie = result.rows[0];
+
+        await client.query('COMMIT');
+
+        return addedMovie;
+
+    } catch (error) {
+        await client.query('ROLLBACK');
+
+        if (error.code === '23505') { // PostgreSQL unique violation
+            const duplicateError = new Error('Elokuva on jo listalla');
+            duplicateError.status = 409; // Conflict
+            throw duplicateError;
+        }
+        throw error;
+    } finally {
+        client.release();
+    }
 }
 
 export async function deleteMovieFromList(listId, movieId) {

@@ -61,15 +61,15 @@ function ChangePasswordModal({ show, onClose}) {
                         </div>
                     )}
                     <Form.Group className="mb-3">
-                        <Form.Label>Nykyinen salasana</Form.Label>
+                        <Form.Label className="text-dark">Nykyinen salasana</Form.Label>
                         <Form.Control type="password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required/>
                     </Form.Group>
                     <Form.Group className="mb-3">
-                        <Form.Label>Uusi salasana</Form.Label>
+                        <Form.Label className="text-dark">Uusi salasana</Form.Label>
                         <Form.Control type="password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required/>
                     </Form.Group>
                     <Form.Group>
-                        <Form.Label>Vahvista uusi salasana</Form.Label>
+                        <Form.Label className="text-dark">Vahvista uusi salasana</Form.Label>
                         <Form.Control type="password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required/>
                     </Form.Group>
                 </Modal.Body>

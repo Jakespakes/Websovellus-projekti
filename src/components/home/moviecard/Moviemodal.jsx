@@ -12,7 +12,7 @@ export default function Moviemodal({ movie, onClose }) {
     return (
         <div className="modal-overlay" onClick={onClose}>
             <div
-                className="modal-content"
+                className="movie-modal-content"
                 onClick={(e) => e.stopPropagation()}
             >
                 <button
@@ -50,16 +50,14 @@ export default function Moviemodal({ movie, onClose }) {
                 <div>
                     <p>{movie.result.result.overview}</p>
                 </div>
-                <div className="moviemodal-bottom">
-                    <Moviereview 
-                        movie_id={movie.result.result.id} 
-                        onSubmit={(reviewData) => {console.log(reviewData)}} 
-                    />
-
-                    <Movielist 
-                        movieId={movie.result.result.id}    
-                    />
-                </div>
+                <Moviereview 
+                    movie_id={movie.result.result.id} 
+                    onSubmit={(reviewData) => {console.log(reviewData)}} 
+                />
+                
+                <Movielist 
+                    movieId={movie.result.result.id}    
+                />
             </div>
         </div>
     )
