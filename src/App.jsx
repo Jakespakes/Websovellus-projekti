@@ -15,6 +15,7 @@ import Col from 'react-bootstrap/Col'
 import { useAuth } from './components/Authprovider/Authprovider'
 import Profilepage from './components/home/profilepage/Profilepage'
 import GroupsPage from './pages/GroupsPage'
+import SharedMovieListPage from './pages/SharedMovieListPage';
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -97,6 +98,11 @@ function App() {
                 <Route
                   path="/groups/:groupId"
                   element={<GroupSite user={user} />}
+                />
+                {/* Route for shared movie list*/}
+                <Route
+                  path="/lists/share/:listId"
+                  element={<SharedMovieListPage />}
                 />
                 {/* Route for profilepage */}
                 <Route

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import useListItems from '../../hooks/useListItems';
+import useShareMovieList from '../../hooks/useShareMovieList.js';
 import useMovie from '../../hooks/useMovie';
 
 function MovieListItem({item, onRemove}) {
@@ -21,6 +22,7 @@ function GroupMovieListCard({list, updateList, deleteList}) {
     const [editing, setEditing] = useState(false);
     const [editName, setEditName] = useState(list.name);
     const [editDescription,setEditDescription] = useState(list.description || '');
+    const { shareList } = useShareMovieList();
 
     async function handleSave() {
         if (!editName.trim()) {
@@ -109,6 +111,9 @@ function GroupMovieListCard({list, updateList, deleteList}) {
                             </button>
                             <button type="button" className="btn btn-outline-danger btn-sm"
                                 onClick={handleDelete}>Poista
+                            </button>
+                            <button className="btn btn-outline-primary"
+                                onClick={() => shareList(list.id)}>Jaa
                             </button>
                         </div>
                         )}

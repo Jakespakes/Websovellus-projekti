@@ -2,8 +2,9 @@ import express from 'express';
 import { 
     createPersonalMovieList,
     getAllUserMovieLists, 
-    getMovieList, 
-    getMoviesFromMovieList, 
+    getMovieList,
+    getPublicMovieList,
+    getMoviesFromMovieList,
     addMovieToList,
     updateList,
     deleteList,
@@ -14,6 +15,7 @@ const router = express.Router();
 
 router.post('/', requireAuth, createPersonalMovieList);
 router.get('/', requireAuth, getAllUserMovieLists);
+router.get('/share/:id', getPublicMovieList);
 router.post('/:id/movies', requireAuth, addMovieToList);
 router.get('/:id', requireAuth, getMovieList);
 router.get('/:id/movies', requireAuth, getMoviesFromMovieList);
