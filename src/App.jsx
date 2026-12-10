@@ -104,6 +104,10 @@ function App() {
                   path="/lists/share/:listId"
                   element={<SharedMovieListPage />}
                 />
+                <Route
+                  path="/lists/:listId"
+                  element={<SharedMovieListPage />}
+                />
                 {/* Route for profilepage */}
                 <Route
                   path="/profile"

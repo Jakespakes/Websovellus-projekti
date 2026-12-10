@@ -121,7 +121,7 @@ return (
             </div>
             <div className="d-flex gap-2">
                 {listItems.length > 3 && (
-                <Link to={`/lists/share/${list.id}`} className="btn btn-outline-secondary">Katso koko lista</Link>
+                <Link to={`/lists/${list.id}`} className="btn btn-outline-secondary">Katso koko lista</Link>
                 )}
                 <button className="btn btn-outline-primary" onClick={() => shareList(list.id)}>Jaa lista
                 </button>
