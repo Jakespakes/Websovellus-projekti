@@ -6,16 +6,7 @@ export default function MobileFooter({ onMenuClick }) {
   return (
     <footer className="mobileFooter">
 
-      <Container fluid>
 
-        <Button
-          variant="dark"
-          onClick={onMenuClick}
-        >
-          ☰ Valikko
-        </Button>
-
-      </Container>
 
     </footer>
   );

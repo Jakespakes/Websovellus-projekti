@@ -63,9 +63,9 @@ export default function NavBar({
 
   return (
     <BsNavbar variant="dark" expand="md" fixed="top" className="movie-NavBar">
-     <Link className="navbar-brand" to="/">
-      <img className="img-fluid" src="/leffapuntari_logo.png" alt="Home-button"/>
-    </Link>
+      <Link className="navbar-brand" to="/">
+        <img className="img-fluid" src="/leffapuntari_logo.png" alt="Home-button" />
+      </Link>
 
       <Container>
         <div className="navbar-content d-flex align-items-center w-100">
@@ -124,8 +124,8 @@ export default function NavBar({
               </Button>
             )}
             <Button className="menuButton" variant="outline-light" onClick={() => setShowMenu(true)}>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-table-of-contents preview-icon"><path d="M16 5H3"/><path d="M16 12H3"/><path d="M16 19H3"/><path d="M21 5h.01"/><path d="M21 12h.01"/><path d="M21 19h.01"/></svg>
-            </Button> 
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-table-of-contents preview-icon"><path d="M16 5H3" /><path d="M16 12H3" /><path d="M16 19H3" /><path d="M21 5h.01" /><path d="M21 12h.01" /><path d="M21 19h.01" /></svg>
+            </Button>
           </Nav>
         </div>
       </Container>
@@ -180,16 +180,6 @@ export default function NavBar({
               </Button>
 
               <Button
-                className="w-100 mb-3"
-                onClick={() => {
-                  navigate('/groups');
-                  setShowMenu(false);
-                }}
-              >
-                Ryhmät
-              </Button>
-
-              <Button
                 className="w-100"
                 onClick={onLogout}
               >
@@ -197,6 +187,10 @@ export default function NavBar({
               </Button>
             </>
           )}
+          <div className="tmdb-disclosure">
+            <img className="tmdb-logo" src="/TMDB_logo.svg" alt="TMDB-logo" />
+            <p>This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p>
+          </div>
         </Offcanvas.Body>
       </Offcanvas>
     </BsNavbar >

@@ -58,8 +58,8 @@ export default function SideBar({
                     aria-pressed={isPinnedOpen}
                     onClick={() => setIsPinnedOpen((pinned) => !pinned)}
                 >
-                  
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevrons-right preview-icon"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevrons-right preview-icon"><path d="m6 17 5-5-5-5" /><path d="m13 17 5-5-5-5" /></svg>
 
                 </button>
 
@@ -140,106 +140,13 @@ export default function SideBar({
                     </Card>
 
                 )}
+                <div className="tmdb-disclosure">
+                    <img className="tmdb-logo" src="/TMDB_logo.svg" alt="TMDB-logo" />
+                    <p>This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p>
+                </div>
 
             </aside>
 
-            {/* Mobile sidebar */}
-
-            <Offcanvas
-                show={isOpen}
-                onHide={onClose}
-                placement="start"
-                className="mobile-SideBar"
-            >
-
-                <Offcanvas.Header closeButton>
-                    <Offcanvas.Title>
-                        Menu
-                    </Offcanvas.Title>
-                </Offcanvas.Header>
-
-                <Offcanvas.Body>
-
-                    {!user ? (
-
-                        <Card className="sidebar-card">
-
-                            <Card.Body>
-
-                                <Card.Title>
-                                    Tervetuloa
-                                </Card.Title>
-
-                                <Button
-                                    variant="primary"
-                                    className="w-100 mb-2"
-                                    onClick={onLoginClick}
-                                >
-                                    Kirjaudu sisään
-                                </Button>
-
-                                <Button
-                                    variant="secondary"
-                                    className="w-100"
-                                    onClick={onRegisterClick}
-                                >
-                                    Rekisteröidy
-                                </Button>
-
-                            </Card.Body>
-
-                        </Card>
-
-                    ) : (
-
-                        <Card className="sidebar-card">
-
-                            <Card.Body>
-
-                                <Card.Title>
-                                    Tervetuloa, {user.username}
-                                </Card.Title>
-
-                                <Button
-                                    variant="success"
-                                    className="w-100"
-                                    onClick={onCreateGroupClick}
-                                >
-                                    Luo ryhmä
-                                </Button>
-
-                            </Card.Body>
-
-                            <ListGroup variant="flush">
-
-                                <ListGroup.Item>
-                                    <strong>Omat ryhmät</strong>
-                                </ListGroup.Item>
-
-                                {groups.length > 0 ? (
-                                    groups.map((group) => (
-                                        <ListGroup.Item
-                                            key={group.id}
-                                            action
-                                            onClick={() => navigate(`/groups/${group.id}`)}>
-
-                                            {group.name}
-                                        </ListGroup.Item>
-                                    ))
-                                ) : (
-                                    <ListGroup.Item>
-                                        Et kuulu vielä yhteenkään ryhmään.
-                                    </ListGroup.Item>
-                                )}
-
-                            </ListGroup>
-
-                        </Card>
-
-                    )}
-                </Offcanvas.Body>
-
-            </Offcanvas>
         </>
     );
 }

@@ -26,6 +26,17 @@
     }
 }
 
+.person-carousel .person-name {
+    display: block;
+    margin: 0.5rem auto 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+}
+
 .searched-movies-list,
 .searched-person-list {
     margin-top: 6rem;
