@@ -29,7 +29,7 @@ import {
     updateList,
     deleteList,
     deleteMovieFromList
-} from '../../../api/controllers/movieListController.js'
+} from '../../../api/controllers/MovieListController.js'
 
 describe('MovieListController', () => {
 
