@@ -297,5 +297,5 @@ export async function transferGroupOwnership(groupId, currentOwnerId, newOwnerId
         throw error;
     }
 
-    return await transferOwnership(groupId, currentOwnerId, newOwnerId);
+    await transferOwnership(groupId, currentOwnerId, newOwnerId);
 }
