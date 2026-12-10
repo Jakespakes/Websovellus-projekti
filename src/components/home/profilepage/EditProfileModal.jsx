@@ -51,11 +51,11 @@ function EditProfileModal({ show, onClose, user, onSuccess}) {
                         </div>
                     )}
                     <Form.Group className="mb-3">
-                        <Form.Label>Käyttäjänimi</Form.Label>
+                        <Form.Label className="text-dark">Käyttäjänimi</Form.Label>
                         <Form.Control type="text" value={username} onChange={(event) => setUsername(event.target.value)} required/>
                     </Form.Group>
                     <Form.Group>
-                        <Form.Label>Sähköposti</Form.Label>
+                        <Form.Label className="text-dark">Sähköposti</Form.Label>
                         <Form.Control type="email" value={email} onChange={(event) => setEmail(event.target.value)} required/>
                     </Form.Group>
                 </Modal.Body>
