@@ -66,8 +66,8 @@ export async function editGroup(groupId, ownerId, name, description) {
     const group = await updateOwnedGroup(groupId, ownerId, name, description);
     
     if (!group) {
-        const error = new Error('Ryhmää ei löydy tai käyttäjä ei ole ryhmän omistaja');
-        error.status = 404;
+        const error = new Error('Ei muokkausoikeutta');
+        error.status = 403;
         throw error;
     }
     return group;

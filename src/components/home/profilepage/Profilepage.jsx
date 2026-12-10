@@ -5,6 +5,7 @@ import useMovie from '../../../hooks/useMovie.js';
 import useMovieCredits from '../../../hooks/useMovieCredits.js';
 import Moviemodal from '../moviecard/Moviemodal.jsx';
 import useUserProfile from '../../../hooks/useUserProfile.js';
+import useShareMovieList from '../../../hooks/useShareMovieList.js';
 import EditProfileModal from './EditProfileModal';
 import ChangePasswordModal from './ChangePasswordModal';
 import { useState } from 'react';
@@ -60,6 +61,7 @@ function MovieListItem({ item }) {
 
 function MovieList({ list }) {
     const { listItems, error } = useListItems(list.id);
+    const { shareList } = useShareMovieList();
 
     if (error) return (
         <p className="error-message">
@@ -67,21 +69,35 @@ function MovieList({ list }) {
         </p>
     )
 
-    return (
-        <article className="list-item">
-            <h4>{list.name}</h4>
-            <p>{list.description}</p>
-            <p>Julkinen: {list.is_public ? "Kyllä" : "Ei"}</p>
-            <p>Listan elokuvat:</p>
-            {listItems.length === 0 ? (
-                <h3>Lista on tyhjä</h3>
-            ) : (
-                listItems.map((item) => (
-                    <MovieListItem key={item.id} item={item} />
-                ))
-            )}
-        </article>
-    );
+return (
+  <div className="col-12 col-md-6 col-xl-4">
+    <div className="card list-card h-100 shadow-sm">
+      <div className="card-header d-flex justify-content-between align-items-center">
+        <h5 className="mb-0">{list.name}</h5>
+        <span className={`badge ${list.is_public ? 'bg-success' : 'bg-secondary'}`}>
+          {list.is_public ? 'Julkinen' : 'Yksityinen'}</span>
+      </div>
+      <div className="card-body">
+        <p className="text-light">{list.description || 'Ei kuvausta'}</p>
+        <h6>Listan elokuvat</h6>
+        {listItems.length === 0 ? (
+          <div className="alert alert-light">
+            Lista on tyhjä
+          </div>
+        ) : (
+          <div className="d-flex flex-column gap-2">
+            {listItems.map(item => (
+              <MovieListItem key={item.id} item={item}/>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="card-footer d-flex justify-content-end">
+        <button className="btn btn-outline-primary" onClick={() => shareList(list.id)}>Jaa lista</button>
+      </div>
+    </div>
+  </div>
+);
 }
 
 export default function Profilepage({ user }) {
@@ -113,10 +129,10 @@ export default function Profilepage({ user }) {
     );
 
     return (
-        <section className="profile-page container">
+        <section className="profile-page container pb-4 mt-5 pt-5">
             <div className="row mb-5">
-                <div className="col-12 col-md-8 col-lg-6">
-                    <div className="card profile-card shadow-sm">
+                <div className="col-12 col-md-8 col-xl-8">
+                    <div className="card profile-card shadow-sm mt-5">
                         <div className="card-body">
                             <h2 className="card-title mb-4">Käyttäjän tiedot</h2>
                             <div className="row gy-3">
@@ -135,8 +151,8 @@ export default function Profilepage({ user }) {
                     </div>
                 </div>
             </div>
-            <h3 className="mb-4">Elokuvalistasi</h3>
-            <div className="list-listing">
+            <h3 className="mb-4 text-white">Elokuvalistasi</h3>
+            <div className="row g-4 mb-5">
             {lists.map((list) => (
                 <MovieList key={list.id} list={list} />
             ))}
