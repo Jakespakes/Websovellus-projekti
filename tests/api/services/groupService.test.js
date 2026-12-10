@@ -36,7 +36,9 @@ import {
     updateMemberRole,
     getGroupMember,
     transferOwnership,
-    getPendingJoinRequest
+    getPendingJoinRequest,
+    getAllGroups,
+    searchGroups
 } from '../../../api/models/groupModel.js'
 
 import {
