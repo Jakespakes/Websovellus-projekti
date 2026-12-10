@@ -17,7 +17,8 @@ vi.mock('../../../api/models/groupModel.js', () => ({
     removeMember: vi.fn(),
     updateMemberRole: vi.fn(),
     transferOwnership: vi.fn(),
-    getGroupMember: vi.fn()
+    getGroupMember: vi.fn(),
+    getPendingJoinRequest: vi.fn()
 }))
 
 import {
@@ -34,7 +35,8 @@ import {
     removeMember,
     updateMemberRole,
     getGroupMember,
-    transferOwnership
+    transferOwnership,
+    getPendingJoinRequest
 } from '../../../api/models/groupModel.js'
 
 import {
@@ -101,7 +103,7 @@ describe('createNewGroup', () => {
     it('rejects an empty group name', async () => {
         await expect(
             createNewGroup('', 'A test group', 5)
-        ).rejects.toThrow('Group name is required')
+        ).rejects.toThrow('Anna kelvollinen ryhmän nimi')
 
         expect(createGroupWithMembers).not.toHaveBeenCalled()
     })
@@ -110,7 +112,7 @@ describe('createNewGroup', () => {
         await expect(
             createNewGroup('AB', 'A test group', 5)
         ).rejects.toThrow(
-            'Group name must be at least 3 characters long'
+            'Ryhmän nimessä täytyy olla vähintään 3 merkkiä'
         )
 
         expect(createGroupWithMembers).not.toHaveBeenCalled()
@@ -418,40 +420,70 @@ describe('removeGroupMember', () => {
     })
 
     it('removes a member when the user is the group owner', async () => {
-        const removedMember = { group_id: 5, user_id: 10 }
+        const group = {
+            id: 5,
+            name: 'Test Group',
+            owner_id: 1
+        }
 
-        getOwnedGroupsByUserId.mockResolvedValue([
-            { id: 5, name: 'Test Group' }
-        ])
+        const owner = {
+            group_id: 5,
+            user_id: 1,
+            role: 'admin'
+        }
+
+        const targetMember = {
+            group_id: 5,
+            user_id: 10,
+            role: 'member'
+        }
+
+        const removedMember = {
+            group_id: 5,
+            user_id: 10
+        }
+
+        getGroupByGroupId.mockResolvedValue(group)
+        getGroupMember
+            .mockResolvedValueOnce(owner)
+            .mockResolvedValueOnce(targetMember)
 
         removeMember.mockResolvedValue(removedMember)
 
         const result = await removeGroupMember(5, 10, 1)
 
-        expect(getOwnedGroupsByUserId).toHaveBeenCalledWith(1)
+        expect(getGroupByGroupId).toHaveBeenCalledWith(5)
+        expect(getGroupMember).toHaveBeenNthCalledWith(1, 5, 1)
+        expect(getGroupMember).toHaveBeenNthCalledWith(2, 5, 10)
         expect(removeMember).toHaveBeenCalledWith(5, 10)
         expect(result).toEqual(removedMember)
     })
 
-    it('rejects removal when the user is not the group owner', async () => {
-        getOwnedGroupsByUserId.mockResolvedValue([
-            { id: 8, name: 'Another Group' }
-        ])
+    it('rejects removal when the user is not a group member', async () => {
+        getGroupByGroupId.mockResolvedValue({
+            id: 5,
+            owner_id: 1
+        })
 
-        await expect(removeGroupMember(5, 10, 1))
+        getGroupMember.mockResolvedValue(null)
+
+        await expect(removeGroupMember(5, 10, 2))
             .rejects.toMatchObject({ status: 403 })
 
         expect(removeMember).not.toHaveBeenCalled()
     })
 
     it('prevents the owner from removing themselves', async () => {
-        getOwnedGroupsByUserId.mockResolvedValue([
-            { id: 5, name: 'Test Group', owner_id: 1 }
-        ])
+        getGroupByGroupId.mockResolvedValue({
+            id: 5,
+            owner_id: 1
+        })
 
         await expect(removeGroupMember(5, 1, 1))
             .rejects.toMatchObject({ status: 409 })
 
+        // The owner must transfer ownership before leaving.
+        expect(getGroupMember).not.toHaveBeenCalled()
         expect(removeMember).not.toHaveBeenCalled()
     })
 })

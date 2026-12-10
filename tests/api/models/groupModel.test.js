@@ -215,21 +215,45 @@ describe('GroupModel - deleteGroup', () => {
     })
 })
 
+
 describe('GroupModel - createJoinRequest', () => {
     it('Creates a join request and returns it', async () => {
-        const request = { id: 1, group_id: 5, user_id: 2, status: 'pending' }
+        const request = {
+            id: 1,
+            group_id: 5,
+            user_id: 2,
+            status: 'pending'
+        }
 
-        mocks.poolQuery.mockResolvedValueOnce({ rows: [request] })
+        // Mock the transaction queries in their execution order.
+        mocks.clientQuery
+            .mockResolvedValueOnce({ rows: [] }) // BEGIN
+            .mockResolvedValueOnce({ rows: [request] }) // INSERT
+            .mockResolvedValueOnce({ rows: [] }) // COMMIT
 
         const result = await createJoinRequest(5, 2)
 
         expect(result).toEqual(request)
-        expect(mocks.poolQuery).toHaveBeenCalledWith(
+
+        // Verify that a database client was acquired.
+        expect(mocks.connect).toHaveBeenCalled()
+
+        // Verify the INSERT query and its parameters.
+        expect(mocks.clientQuery).toHaveBeenNthCalledWith(
+            2,
             expect.stringContaining('INSERT INTO join_requests'),
             [5, 2]
         )
+
+        // Verify that the transaction was completed.
+        expect(mocks.clientQuery).toHaveBeenNthCalledWith(1, 'BEGIN')
+        expect(mocks.clientQuery).toHaveBeenNthCalledWith(3, 'COMMIT')
+
+        // Verify that the database client was released.
+        expect(mocks.release).toHaveBeenCalled()
     })
 })
+
 
 describe('GroupModel - getJoinRequestsByGroupId', () => {
     it('Returns pending join requests for a group', async () => {

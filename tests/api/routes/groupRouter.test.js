@@ -2,9 +2,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import request from 'supertest'
 import express from 'express'
 
-
-import router from '../../../api/routes/groupRouter.js'
-
 // Create an Express app and mount the router.
 // Supertest sends HTTP requests to this app.
 const app = express()
@@ -30,6 +27,7 @@ const mocks = vi.hoisted(() => {
         deleteMember: handler(),
         updateMemberRole: handler(),
         getGroup: handler(),
+        getGroups: handler(),
         transferOwner: handler(),
 
         createGroupMovieList: handler(),
@@ -65,6 +63,7 @@ vi.mock('../../../api/controllers/GroupController.js', () => ({
     deleteMember: mocks.deleteMember,
     updateMemberRole: mocks.updateMemberRole,
     getGroup: mocks.getGroup,
+    getGroups: mocks.getGroups,
     transferOwner: mocks.transferOwner
 }))
 
@@ -91,6 +90,7 @@ vi.mock('../../../api/middleware/requireAuth.js', () => ({
 }))
 
 import router from '../../../api/routes/groupRouter.js'
+import { getGroupsByUserId } from '../../../api/models/groupModel.js'
 
 describe('GroupRouter', () => {
     beforeEach(() => {
@@ -105,6 +105,7 @@ describe('GroupRouter', () => {
         ['patch', '/1', mocks.updateGroup],
         ['delete', '/1', mocks.deleteGroup],
         ['get', '/1', mocks.getGroup],
+        ['get', '/', mocks.getGroups],
 
         // Join request routes
         ['post', '/1/join-request', mocks.createJoinRequest],
