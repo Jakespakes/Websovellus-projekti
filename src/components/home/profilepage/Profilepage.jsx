@@ -8,6 +8,8 @@ import useUserProfile from '../../../hooks/useUserProfile.js';
 import useShareMovieList from '../../../hooks/useShareMovieList.js';
 import EditProfileModal from './EditProfileModal';
 import ChangePasswordModal from './ChangePasswordModal';
+import EditMovieListModal from './EditMovieListModal';
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 
 function MovieListItem({ item }) {
@@ -59,9 +61,24 @@ function MovieListItem({ item }) {
     );
 }
 
-function MovieList({ list }) {
+function MovieList({ list, deleteList, onEdit}) {
     const { listItems, error } = useListItems(list.id);
     const { shareList } = useShareMovieList();
+
+    async function handleDeleteList() {
+        const confirmed = window.confirm(`Poistetaanko lista "${list.name}"?`);
+
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+                await deleteList(list.id);
+
+            } catch (error) {
+                alert(error.response?.data?.message || 'Listan poistaminen epäonnistui.');
+            }
+    }
 
     if (error) return (
         <p className="error-message">
@@ -86,25 +103,42 @@ return (
           </div>
         ) : (
           <div className="d-flex flex-column gap-2">
-            {listItems.map(item => (
+            {listItems.slice(0, 3).map(item => (
               <MovieListItem key={item.id} item={item}/>
             ))}
           </div>
         )}
+        {listItems.length > 3 && (
+        <div className="text-center mt-3">
+            <small className="text-light">+ {listItems.length - 3} muuta elokuvaa</small>
+        </div>
+        )}
       </div>
-      <div className="card-footer d-flex justify-content-end">
-        <button className="btn btn-outline-primary" onClick={() => shareList(list.id)}>Jaa lista</button>
-      </div>
+        <div className="card-footer d-flex justify-content-between align-items-center">
+            <div className="d-flex gap-2">
+                <button className="btn btn-outline-warning btn-sm" onClick={() => onEdit(list)}>Muokkaa</button>
+                <button className="btn btn-outline-danger btn-sm" onClick={handleDeleteList}>Poista</button>
+            </div>
+            <div className="d-flex gap-2">
+                {listItems.length > 3 && (
+                <Link to={`/lists/share/${list.id}`} className="btn btn-outline-secondary">Katso koko lista</Link>
+                )}
+                <button className="btn btn-outline-primary" onClick={() => shareList(list.id)}>Jaa lista
+                </button>
+            </div>
+        </div>
     </div>
   </div>
 );
 }
 
 export default function Profilepage({ user }) {
-    const { lists, error } = useLists();
+    const { lists, error, deleteList, updateList } = useLists();
     const { deleteAccount, updateProfile, changePassword} = useUserProfile();
     const [showEditProfile, setShowEditProfile] = useState(false);
     const [showChangePassword, setShowChangePassword] = useState(false);
+    const [showEditListModal, setShowEditListModal] = useState(false);
+    const [editingList, setEditingList] = useState(null);
 
     async function handleDeleteUser() {
         const confirmed = window.confirm('Haluatko varmasti poistaa käyttäjän? Toimintoa ei voi perua.');
@@ -154,11 +188,14 @@ export default function Profilepage({ user }) {
             <h3 className="mb-4 text-white">Elokuvalistasi</h3>
             <div className="row g-4 mb-5">
             {lists.map((list) => (
-                <MovieList key={list.id} list={list} />
+                <MovieList key={list.id} list={list} deleteList={deleteList} onEdit={(list) => {setEditingList(list); setShowEditListModal(true);}}/>
             ))}
             </div>
             <EditProfileModal show={showEditProfile} onClose={() => setShowEditProfile(false)} user={user} onSuccess={() => { window.location.reload();}}/>
             <ChangePasswordModal show={showChangePassword} onClose={() => setShowChangePassword(false)}/>
+            {editingList && (
+                <EditMovieListModal show={showEditListModal} onClose={() => {setShowEditListModal(false); setEditingList(null);}} list={editingList} updateList={updateList}/>
+            )}
         </section>
     );
 }
