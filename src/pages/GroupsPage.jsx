@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-
+import GroupCreation from '../components/group/GroupCreation';
 import useGroups from '../hooks/useGroups';
 
 function GroupsPage() {
 
-    const { groups, myGroups, loading, error, searchGroups } = useGroups();
+    const { groups, myGroups, loading, error, searchGroups, reloadGroups } = useGroups();
     const [searchTerm, setSearchTerm] = useState('');
+    const [showGroupCreation, setShowGroupCreation] = useState(false);
+    const [successMessage, setSuccessMessage] = useState('');
+
 
     async function handleSearch(event) {
         event.preventDefault();
@@ -14,9 +17,14 @@ function GroupsPage() {
     }
 
     return (
-        <div className="container py-4">
-            <h1 className="mb-4">Ryhmät</h1>
-
+        <div className="container py-4 mt-5 pt-5">
+            <div className="d-flex justify-content-between align-items-center mb-4 mt-5">
+            <h1 className="mb-0 text-light">Ryhmät</h1>
+            <button className="btn btn-success" onClick={() => setShowGroupCreation(true)}>Luo ryhmä</button>
+            </div>
+            {successMessage && (
+                <div className="alert alert-success"role="alert">{successMessage}</div>
+            )}
             {error && (
                 <div className="alert alert-danger">{error}</div>
             )}
@@ -52,6 +60,7 @@ function GroupsPage() {
                     </div>
                 )}
             </section>
+            {/* HAKU */}
             <section className="mb-5">
                 <h2 className="mb-3 text-light">Hae ryhmiä</h2>
                 <form onSubmit={handleSearch}>
@@ -75,7 +84,7 @@ function GroupsPage() {
                 {groups.length === 0 ? (
                     <div className="alert alert-info">Ryhmiä ei löytynyt</div>
                 ) : (
-                    <div className="row g-3">
+                    <div className="row g-3 mb-5">
                         {groups.map(group => (
                             <div key={group.id} className="col-md-6 col-lg-4">
                                 <div className="card h-100 shadow-sm">
@@ -92,6 +101,16 @@ function GroupsPage() {
                     </div>
                 )}
             </section>
+            {showGroupCreation && (
+                <GroupCreation onClose={() => setShowGroupCreation(false)}
+                    onSuccess={(group) => {
+                    setShowGroupCreation(false);
+                    setSuccessMessage(`Ryhmä "${group.name}" luotu onnistuneesti!`);
+                    reloadGroups();
+                    setTimeout(() => {setSuccessMessage('');}, 5000);
+          }}
+        />
+      )}
         </div>
     );
 }
