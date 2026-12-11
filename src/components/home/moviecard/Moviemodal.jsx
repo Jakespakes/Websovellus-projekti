@@ -24,7 +24,7 @@ export default function Moviemodal({ movie, onClose }) {
 
                 <h2>{movie.result.result.title}</h2>
                 {movie.result.result.poster_path
-                    ? (<img src={`https://image.tmdb.org/t/p/w500${movie.result.result.poster_path}`} />)
+                    ? (<img className="movie-poster-mobile" src={`https://image.tmdb.org/t/p/w500${movie.result.result.poster_path}`} alt={movie.result.result.title} />)
                     : (<p>Kuvaa ei ole saatavilla.</p>)}
                 <div>
                     <p> Julkaistu: {

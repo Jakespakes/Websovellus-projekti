@@ -7,7 +7,6 @@ import Footer from './components/Footer/Footer'
 import Login from "./components/login/Login"
 import GroupCreation from './components/group/GroupCreation'
 import GroupSite from './group/GroupSite'
-import MobileFooter from './Mobilefooter/MobileFooter'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import Container from 'react-bootstrap/Container'
 import Row from 'react-bootstrap/Row'
@@ -142,12 +141,6 @@ function App() {
               )}
             </main>
           </Row>
-
-          <MobileFooter
-            onMenuClick={() =>
-              setMobileSidebarOpen(!mobileSidebarOpen)
-            }
-          />
 
           {groupSuccessMessage && (
             <div className="success-notification">
