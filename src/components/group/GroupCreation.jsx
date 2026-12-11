@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import axios from 'axios';
 import './GroupCreation.css';
 
 function GroupCreation({ onClose, onSuccess }) {
@@ -46,52 +47,26 @@ function GroupCreation({ onClose, onSuccess }) {
 
         try {
 
-            // Send a POST request to the group creation endpoint.
-            const response = await fetch('/api/groups/', {
-                method: 'POST',
-
-                // Include authentication cookies.
-                credentials: 'include',
-
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-
-                // Convert the JavaScript object into JSON.
-                body: JSON.stringify(groupData)
-            });
-
-            // Convert the backend response into a JavaScript object.
-            const data = await response.json();
-
-            // Check whether the backend returned an error.
-            if (!response.ok) {
-                throw new Error(
-                    data.message ||
-                    data.error ||
-                    'Ryhmän tekeminen epäonnistui.'
-                );
+        const { data } = await axios.post('/api/groups/',
+            groupData,
+            {
+            withCredentials: true
             }
+        );
 
-            // Notify App that the group was created successfully.
-            onSuccess(data.group.name);
+        onSuccess(data.group);
 
-            // Clear the form after successful creation.
-            setGroupName('');
-            setDescription('');
+        setGroupName('');
+        setDescription('');
 
         } catch (error) {
 
-            // Display any errors returned by the backend or fetch.
-            console.error('Group creation error:', error);
-
-            setMessage(error.message);
-            setMessageType('error');
+        console.error('Ryhmän luonnissa tapahtui virhe',error);
+        setMessage(error.response?.data?.error?.message || error.response?.data?.message || error.response?.data?.error || error.message);
+        setMessageType('error');
 
         } finally {
-
-            // Always stop the loading state, even if an error occurs.
-            setLoading(false);
+        setLoading(false);
         }
     };
 
