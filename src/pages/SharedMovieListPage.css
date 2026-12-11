@@ -5,3 +5,20 @@
 
   border: 1px solid rgba(255,255,255,0.2);
 }
+
+.shared-movie-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.shared-movie-card:hover {
+  transform: translateY(-4px);
+}
+
+.shared-movie-card .card-title,
+.shared-movie-card .card-text {
+  color: white;
+}
