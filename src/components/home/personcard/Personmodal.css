@@ -22,21 +22,51 @@
 }
 
 .person-known-for-card {
-    background-color: #281c35;
-    color: white;
+  background: rgba(255,255,255,0.08);
+
+  color: white;
+
+  border: 1px solid rgba(255,255,255,0.2);
+
+  transition: transform 0.2s ease;
 }
 
-.person-known-for-card .card-title {
-    display: -webkit-box;
-    min-height: 3rem;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
+.person-known-for-card:hover {
+  transform: translateY(-4px);
 }
+
 
 .person-known-for-card .card-img {
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
+  height: 220px;
+  object-fit: cover;
+  aspect-ratio: 2 / 3;
 }
+
+.known-for-placeholder {
+  height: 220px;
+  aspect-ratio: 2 / 3;
+}
+
+.known-for-title {
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+  line-height: 1.2;
+  margin-bottom: 0;
+}
+
+.no-profile-placeholder {
+  width: 60%;
+  max-width: 12rem;
+  aspect-ratio: 2 / 3;
+  text-align: center;
+}
+
 
 .person-modal-content > img {
     width: 60%;
