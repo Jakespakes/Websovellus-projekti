@@ -2,7 +2,7 @@ export default function useShareMovieList() {
 
   async function shareList(listId) {
 
-    const shareUrl =`${window.location.origin}/lists/share/${listId}`;
+    const shareUrl = `${window.location.origin}/lists/share/${listId}`;
 
     try {
       if (navigator.share) {
@@ -10,16 +10,20 @@ export default function useShareMovieList() {
           title: 'Jaettu elokuvalista',
           url: shareUrl
         });
-
       } else {
+
         await navigator.clipboard.writeText(shareUrl);
-        alert('Linkki kopioitu leikepöydälle');
+
       }
+      return true;
 
     } catch (error) {
+
       console.error('Listan jakaminen epäonnistui', error);
+      return false;
+
     }
   }
 
-  return { shareList};
+  return {shareList};
 }
