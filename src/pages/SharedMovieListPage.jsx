@@ -1,6 +1,9 @@
 import { useParams, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import useMovie from '../hooks/useMovie';
+import Moviemodal from '../components/home/moviecard/Moviemodal';
+import useMovieCredits from '../hooks/useMovieCredits';
+import './SharedMovieListPage.css';
 import axios from 'axios';
 
 export default function SharedMovieListPage() {
@@ -40,14 +43,17 @@ export default function SharedMovieListPage() {
   function SharedMovieItem({ movieId }) {
 
   const { movie } = useMovie(movieId);
+  const { credits } = useMovieCredits(movieId);
+  const [selectedMovie, setSelectedMovie] = useState(false);
 
   if (!movie) {
     return null;
   }
 
   return (
+    <>
     <div className="col-12 col-md-6 col-lg-4">
-      <div className="card h-100 shadow">
+      <div className="card shared-movie-card h-100 shadow" onClick={() => setSelectedMovie(true)}>
         <img
           src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
           className="card-img-top"
@@ -59,6 +65,13 @@ export default function SharedMovieListPage() {
         </div>
       </div>
     </div>
+     {selectedMovie && credits && (
+        <Moviemodal
+          movie={credits}
+          onClose={() => setSelectedMovie(false)}
+        />
+      )}
+    </>
   );
 }
 
