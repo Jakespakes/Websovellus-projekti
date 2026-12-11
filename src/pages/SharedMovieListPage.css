@@ -22,3 +22,11 @@
 .shared-movie-card .card-text {
   color: white;
 }
+
+.shared-movie-card img {
+  transition: transform 0.2s ease;
+}
+
+.shared-movie-card:hover img {
+  transform: scale(1.03);
+}

@@ -61,7 +61,7 @@ function MovieListItem({ item }) {
     );
 }
 
-function MovieList({ list, deleteList, onEdit}) {
+function MovieList({ list, deleteList, onEdit, onShareSuccess}) {
     const { listItems, error } = useListItems(list.id);
     const { shareList } = useShareMovieList();
 
@@ -79,6 +79,15 @@ function MovieList({ list, deleteList, onEdit}) {
                 alert(error.response?.data?.message || 'Listan poistaminen epäonnistui.');
             }
     }
+
+    async function handleShare() {
+        const success = await shareList(list.id);
+
+        if (success) {
+            onShareSuccess();
+        }
+    }
+
 
     if (error) return (
         <p className="error-message">
@@ -114,18 +123,13 @@ return (
         </div>
         )}
       </div>
-        <div className="card-footer d-flex justify-content-between align-items-center">
-            <div className="d-flex gap-2">
-                <button className="btn btn-outline-warning btn-sm" onClick={() => onEdit(list)}>Muokkaa</button>
-                <button className="btn btn-outline-danger btn-sm" onClick={handleDeleteList}>Poista</button>
-            </div>
-            <div className="d-flex gap-2">
-                {listItems.length > 3 && (
-                <Link to={`/lists/${list.id}`} className="btn btn-outline-secondary">Katso koko lista</Link>
-                )}
-                <button className="btn btn-outline-primary" onClick={() => shareList(list.id)}>Jaa lista
-                </button>
-            </div>
+        <div className="card-footer d-flex flex-wrap gap-2 justify-content-center">
+            <button className="btn btn-outline-warning" onClick={() => onEdit(list)}>Muokkaa</button>
+            <button className="btn btn-outline-danger" onClick={handleDeleteList}>Poista</button>
+            {listItems.length > 3 && (
+            <Link to={`/lists/${list.id}`} className="btn btn-outline-secondary">Avaa lista</Link>
+            )}
+            <button className="btn btn-outline-primary" onClick={handleShare}>Jaa</button>
         </div>
     </div>
   </div>
@@ -139,6 +143,7 @@ export default function Profilepage({ user }) {
     const [showChangePassword, setShowChangePassword] = useState(false);
     const [showEditListModal, setShowEditListModal] = useState(false);
     const [editingList, setEditingList] = useState(null);
+    const [showShareToast, setShowShareToast] = useState(false);
 
     async function handleDeleteUser() {
         const confirmed = window.confirm('Haluatko varmasti poistaa käyttäjän? Toimintoa ei voi perua.');
@@ -152,7 +157,7 @@ export default function Profilepage({ user }) {
             window.location.href = '/';
 
         } catch (error) {
-            alert(error.response?.data?.message || error.message);
+            alert(error.response?.data?.error?.message || error.response?.data?.message || error.message);
         }
     }
 
@@ -185,10 +190,19 @@ export default function Profilepage({ user }) {
                     </div>
                 </div>
             </div>
+            {showShareToast && (
+            <div className="toast show position-fixed top-0 end-0 m-3 text-bg-success"
+                role="alert" style={{zIndex: 2000}}>
+                <div className="toast-body">✅ Linkki kopioitu leikepöydälle!</div>
+            </div>
+            )}
             <h3 className="mb-4 text-white">Elokuvalistasi</h3>
             <div className="row g-4 mb-5">
             {lists.map((list) => (
-                <MovieList key={list.id} list={list} deleteList={deleteList} onEdit={(list) => {setEditingList(list); setShowEditListModal(true);}}/>
+                <MovieList key={list.id} list={list} deleteList={deleteList} 
+                onEdit={(list) => {setEditingList(list); setShowEditListModal(true);}} 
+                onShareSuccess={() => {setShowShareToast(true); setTimeout(() => {setShowShareToast(false);}, 3000);
+            }}/>
             ))}
             </div>
             <EditProfileModal show={showEditProfile} onClose={() => setShowEditProfile(false)} user={user} onSuccess={() => { window.location.reload();}}/>
