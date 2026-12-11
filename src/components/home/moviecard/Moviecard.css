@@ -46,7 +46,10 @@
     margin: 0 auto;
     padding: 1.5rem;
     box-sizing: border-box;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
 }
+
 
 .movie-details {
     display: flex;
@@ -84,7 +87,7 @@
     padding: 0.6rem;
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: min(4, 8);
+    -webkit-line-clamp: min(3, 8);
     line-clamp: 5;
     overflow: hidden;
     border-radius: 1rem;
@@ -94,6 +97,20 @@
 .movie-title {
     cursor: pointer;
     background-color: rgba(183, 182, 182, 0.5);
+    min-height: 4rem;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    text-align: center;
+}
+
+.no-poster-placeholder {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  padding: 1.5rem;
+  box-sizing: border-box;
 }
 
 @media (max-width: 768px) {

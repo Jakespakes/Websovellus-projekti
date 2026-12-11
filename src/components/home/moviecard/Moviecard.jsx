@@ -26,15 +26,18 @@ export default function Moviecard({ data, genres }) {
 
                             <Col xs={12} lg={12}>
                                 {movie.poster_path ? (
-                                    <Card.Img
+                                    <Card.Img className="rounded"
                                         src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
                                         onClick={() => setSelectedMovieId(movie.id)}
                                         title={`${movie.title} juliste`}
                                     />
                                 ) : (
-                                    <p className="no-poster">
-                                        No poster available
-                                    </p>
+                                    <div className="p-4">
+                                        <div className="no-poster-placeholder bg-dark text-white rounded d-flex align-items-center justify-content-center">
+                                            Kuvaa ei saatavilla
+                                        </div>
+                                    </div>
+
                                 )}
                             </Col>
 
@@ -42,13 +45,13 @@ export default function Moviecard({ data, genres }) {
                                 <Card.Body>
 
                                     <Card.Title
-                                        className="movie-title"
+                                        className="movie-title text-center d-flex align-items-center justify-content-center"
                                         onClick={() => setSelectedMovieId(movie.id)}
                                     >
                                         {movie.title}
                                     </Card.Title>
 
-                                    <div className="movie-genres">
+                                    <div className="movie-genres justify-content-center">
                                         {movie.genre_ids.map((id) => (
                                             <Badge bg="secondary" key={id}>
                                                 {genreNamesById[id]}
