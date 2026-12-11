@@ -1,7 +1,6 @@
-.modal-overlay {
+.person-modal-overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(2, 2, 2, 0.75);
     color: white;
     display: flex;
     justify-content: center;
@@ -10,7 +9,7 @@
     padding: 20px;
 }
 
-.modal-content {
+.person-modal-content {
     position: relative;
     background-color: #281c35;
     color: white;
@@ -20,6 +19,29 @@
     overflow-y: auto;
     padding: 30px;
     border-radius: 12px;
+}
+
+.person-known-for-card {
+    background-color: #281c35;
+    color: white;
+}
+
+.person-known-for-card .card-title {
+    display: -webkit-box;
+    min-height: 3rem;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+}
+
+.person-known-for-card .card-img {
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+.person-modal-content > img {
+    width: 60%;
+    max-width: 12rem;
+    height: auto;
 }
 
 .modal-close {
@@ -33,7 +55,7 @@
 
 
 @media (max-width: 768px) {
-    .modal-content {
+    .person-modal-content {
         max-width: 90% !important;
         padding: 2rem;
     }

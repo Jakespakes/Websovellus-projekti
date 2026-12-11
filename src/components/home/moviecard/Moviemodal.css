@@ -1,8 +1,6 @@
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(167, 139, 251, 0.75);
-    color: white;
     display: flex;
     justify-content: center;
     align-items: center;

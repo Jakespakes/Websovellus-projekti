@@ -124,7 +124,7 @@ export default function Home({ searchQuery, selectedSearchOption }) {
           )}
 
           <div className="movieList">
-            <h1>Popular Movies</h1>
+            <h1>Suositut elokuvat</h1>
             <Moviecard
               data={data}
               genres={genres}
