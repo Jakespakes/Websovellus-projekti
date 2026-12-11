@@ -4,7 +4,6 @@ import { findUserById } from '../models/userModel.js'
 export default async function requireAuth(req, res, next) {
 
     try {
-        console.log('cookies:', req.cookies);
         const token = req.cookies.auth;
 
         // Jos eväste puuttuu, palautetaan 401 Unauthorized    

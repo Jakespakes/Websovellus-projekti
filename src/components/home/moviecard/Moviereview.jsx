@@ -6,13 +6,14 @@ import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
 
 export default function Moviereview({ movie_id, onSubmit }) {
+    const { user, loading } = useAuth()
+    const { oldReview, error: fetchError } = useFetchReview(movie_id)
+
     const [comment, setComment] = useState("")
     const [rating, setRating] = useState(0)
     const [madeReview, setmadeReview] = useState(false)
-    const { user, loading } = useAuth()
-    const { oldReview, error } = useFetchReview(movie_id)
-
-
+    const [error, setError] = useState("");
+    const [response, setResponse] = useState("");
 
     const handleSubmit = async (event) => {
         event.preventDefault()
@@ -22,20 +23,18 @@ export default function Moviereview({ movie_id, onSubmit }) {
         }
 
         try {
-            const response = await axios.post("/api/review/create", {
+            const fetchResponse = await axios.post("/api/review/create", {
                 movie_id,
                 rating,
                 comment
             })
 
-            console.log("Review:", response.data)
-
-
+            setResponse(fetchResponse);
             setRating(0)
             setComment("")
             setmadeReview(true)
         } catch (error) {
-            console.error("Couldn't save review", error)
+            setError(error.message);
         } finally {
             onSubmit({
                 movie_id,
@@ -65,23 +64,28 @@ export default function Moviereview({ movie_id, onSubmit }) {
         return <p>Kirjaudu sisään jättääksesi arvostelun.</p>
     }
 
-    if (error) {
+    if (fetchError) {
         return (
-            <p>
-                Elokuvan arvostelun noutaminen epäonnistui.
-            </p>
+            <div className='alert alert-danger mt-3'>
+                {fetchError.message}
+            </div>
         )
     }
 
     if (oldReview) {
         return (
-            <div className="light">
+            <div className="light d-flex flex-column align-items-center">
                 <h3> Olet jo tehnyt arvostelun! </h3>
+                <div className='d-flex jutsify-content-center'>
                 {[1, 2, 3, 4, 5].map((star) =>
                     <span key={star}>
                         {star <= oldReview.rating ? starIcon : emptyStarIcon}
-                    </span>)}
-                <div className='alert alert-primary mt-2 align-items-center justify-content-center'> {oldReview.comment} </div>
+                    </span>
+                )}
+                </div>
+                <div className='alert alert-light mt-2 align-items-center justify-content-center w-50'> 
+                    {oldReview.comment} 
+                </div>
             </div>
         )
     }
@@ -92,6 +96,7 @@ export default function Moviereview({ movie_id, onSubmit }) {
         )
     } else {
         return (
+            <>
             <Form onSubmit={handleSubmit}>
                 <h3> Jätä arvostelu! </h3>
 
@@ -109,7 +114,7 @@ export default function Moviereview({ movie_id, onSubmit }) {
                     )}
                 </div>
                 <Form.Group className='mb3' controlId="formBasicDescription">
-                    <Form.Label>
+                    <Form.Label className='text-light'>
                         Arvostelun sisältö
                     </Form.Label>
                     <Form.Control
@@ -127,6 +132,19 @@ export default function Moviereview({ movie_id, onSubmit }) {
                     Tallenna arvostelu
                 </Button>
             </Form>
+
+            {response && (
+                <div className='alert alert-primary mt-3'>
+                    {response.message}
+                </div>
+            )}
+
+            {error && (
+                <div className='alert alert-danger mt-3'>
+                    {error}
+                </div>
+            )}
+            </>
         )
     }
 
