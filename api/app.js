@@ -35,12 +35,8 @@ const io = new Server(server, {
 })
 
 io.on('connection', socket => {
-  console.log('Socket connected')
   socket.on('join-group', groupId => {
     socket.join(`group-${groupId}`)
-  })
-  socket.on('disconnect', () => {
-    console.log('Socket disconnected')
   })
 })
 

@@ -5,17 +5,17 @@ import Button from 'react-bootstrap/Button';
 import Dropdown from 'react-bootstrap/Dropdown';
 
 export default function Movielist({ movieId }) {
-    const [open, setOpen] = useState(false);
     const [movieList, setMovieList] = useState([]);
-    const [selectedListId, setSelectedListId] = useState(0);
 
-    const [listResponse, setListResponse] = useState('');
-    const [movieResponse, setMovieResponse] = useState("");
-    const [response, setResponse] = useState("");
+    const [submitResponse, setSubmitResponse] = useState("");
+    const [createResponse, setCreateResponse] = useState("");
+    
     const [listError, setListError] = useState("");
-    const [movieError, setMovieError] = useState("");
-    const [postError, setPostError] = useState("");
+    const [submitError, setSubmitError] = useState("");
+    const [createError, setCreateError] = useState("");
 
+    const [open, setOpen] = useState(false);
+    const [selectedListId, setSelectedListId] = useState(0);
     const [showCreateForm, setShowCreateForm] = useState(false);
     const [listsLoaded, setListsLoaded] = useState(false);
     const [name, setName] = useState("");
@@ -23,12 +23,12 @@ export default function Movielist({ movieId }) {
     const [isPublic, setIsPublic] = useState(false);
 
     const selectedList =
-        movieList.find((list) => list.id == selectedListId)?.name
-        ?? "Valitse lista";
+        movieList.find((list) => list.id == selectedListId)?.name;
 
     const checkForLists = async () => {
         setShowCreateForm(false);
         setOpen(true);
+        setListError("");
 
         try {
             const { data } = await axios.get('/api/lists/', {
@@ -44,12 +44,14 @@ export default function Movielist({ movieId }) {
             setSelectedListId(lists[0]?.id ?? "");
             setListsLoaded(true);
         } catch (err) {
-            console.log(err);
+            setListError(err.message);
         }
     }
 
     async function handleSubmit(e) {
         e.preventDefault();
+        setSubmitError("");
+        setSubmitResponse("");
 
         try {
             const { data } = await axios.post(
@@ -58,14 +60,16 @@ export default function Movielist({ movieId }) {
                 { withCredentials: true }
             );
 
-            setResponse(data);
+            setSubmitResponse(data);
         } catch (err) {
-            console.error(err);
+            setSubmitError(err.message);
         }
     }
 
     async function handleCreateNewList(e) {
         e.preventDefault();
+        setCreateError("");
+        setCreateResponse("");
 
         try {
             const { data } = await axios.post(
@@ -74,9 +78,9 @@ export default function Movielist({ movieId }) {
                 { withCredentials: true }
             );
 
-            setResponse(data);
+            setCreateResponse(data);
         } catch (err) {
-            console.error(err);
+            setCreateError(err.message);
         }
     }
 
@@ -103,6 +107,12 @@ export default function Movielist({ movieId }) {
             >
                 Tee lista
             </Button>
+
+            {listError && (
+                <div className="alert alert-danger mt-3" role="alert">
+                    {listError}
+                </div>
+            )}
 
             {showCreateForm && (
                 <Form className="text-start" onSubmit={handleCreateNewList}>
@@ -138,9 +148,16 @@ export default function Movielist({ movieId }) {
                     <Button type="submit" variant='success'>
                         Luo lista
                     </Button>
-                    {response && (
+
+                    {createError && (
+                        <div className='alert alert-danger mt-3' role="alert">
+                            {createError}
+                        </div>
+                    )}
+
+                    {createResponse && (
                         <div className='alert alert-success mt-3'>
-                            {response.message}
+                            {createResponse.message}
                         </div>
                     )}
                 </Form>
@@ -178,9 +195,16 @@ export default function Movielist({ movieId }) {
                     >
                         Lisää
                     </Button>
-                    {response && (
+
+                    {submitError && (
+                        <div className='alert alert-danger mt-3' role="alert">
+                            {submitError}
+                        </div>
+                    )}
+
+                    {submitResponse && (
                         <div className='alert alert-success mt-3'>
-                            {response.message}
+                            {submitResponse.message}
                         </div>
                     )}
 

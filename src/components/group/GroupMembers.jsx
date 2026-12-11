@@ -68,8 +68,6 @@ function GroupMembers({members, user, group, removeMember, updateMemberRole, tra
     }
 
     async function handleLeaveGroup() {
-        console.log('user', user);
-        console.log('group', group);
         const confirmed = window.confirm('Haluatko varmasti poistua ryhmästä?');
 
         if (!confirmed) {

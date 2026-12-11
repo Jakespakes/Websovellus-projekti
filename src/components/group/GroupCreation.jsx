@@ -76,9 +76,6 @@ function GroupCreation({ onClose, onSuccess }) {
             // Notify App that the group was created successfully.
             onSuccess(data.group.name);
 
-            // Log the created group so we can inspect the response.
-            console.log('Created group:', data.group);
-
             // Clear the form after successful creation.
             setGroupName('');
             setDescription('');
