@@ -16,34 +16,7 @@
 .app-content {
   flex: 1 0 auto;
 }
-/*Used to change how main part of the window works, sets limits to where header, footer and sidebar are */
-/*.layout {
-  display: grid;
 
-  grid-template-areas:
-    "header"
-    "main"
-    "footer";
-
-  min-height: 100vh;
-  grid-template-columns: 280px 1fr;
-}
-
-
-/*Changes main grid that contains moviecarousels*/
-/*.content {
-  grid-area: main;
-  padding: 2rem;
-  padding-left: 6.3rem;
-  min-width: 0;
-  margin-left: 0;
-}
-
-.sidebar{
-  grid-area: sidebar;
-  position: fixed;
-  top: 5rem;
-}*/
 
 header {
   grid-area: header;

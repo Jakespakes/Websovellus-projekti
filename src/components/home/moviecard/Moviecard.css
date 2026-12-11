@@ -17,7 +17,7 @@
 
 .moviecard>.movie-card {
     flex-shrink: 0;
-    width: 19rem;
+    width: 25rem;
     border: 2px solid rgb(0, 0, 0);
     background: linear-gradient(120deg,
             #35156d 10%,
@@ -27,7 +27,7 @@
 
 .moviecard>div {
     flex-shrink: 0;
-    width: 19rem;
+    width: 18rem;
 
     border: 2px solid rgb(2, 2, 2);
 
@@ -42,9 +42,9 @@
 .moviecard img {
     display: block;
     cursor: pointer;
-    width: 100%;
     max-width: 100%;
-    padding-top: 1rem;
+    margin: 0 auto;
+    padding: 1.5rem;
     box-sizing: border-box;
 }
 
@@ -62,6 +62,7 @@
     justify-content: center;
     gap: 0.6rem;
     justify-content: flex-start;
+    padding: 0.5rem;
 
 
     p {
@@ -83,8 +84,8 @@
     padding: 0.6rem;
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 8;
-    line-clamp: 8;
+    -webkit-line-clamp: min(4, 8);
+    line-clamp: 5;
     overflow: hidden;
     border-radius: 1rem;
     border: 2px solid black;
@@ -101,10 +102,8 @@
         padding: 0.5rem;
     }
 
-    .moviecard>div {
-
-
-
+    .moviecard > .movie-card {
+        width: min(100%, 20rem);
         border: 2px solid rgb(2, 2, 2);
 
         background: linear-gradient(90deg,

@@ -24,7 +24,7 @@ export default function Moviecard({ data, genres }) {
 
                         <Row className="g-0">
 
-                            <Col xs={12} lg={8}>
+                            <Col xs={12} lg={12}>
                                 {movie.poster_path ? (
                                     <Card.Img
                                         src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
