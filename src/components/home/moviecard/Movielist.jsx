@@ -68,7 +68,12 @@ export default function Movielist({ movieId }) {
 
     async function handleCreateNewList(e) {
         e.preventDefault();
-        setCreateError("");
+
+        if (name.trim().length < 3) {
+            setCreateError("Nimen pitää olla vähintään kolme merkkiä pitkä");
+            return;
+        }
+
         setCreateResponse("");
 
         try {
