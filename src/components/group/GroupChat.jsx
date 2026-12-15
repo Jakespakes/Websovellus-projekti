@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import useGroupMessages from '../../hooks/useGroupMessages';
 
 function GroupChat({ groupId, user, members, group}) {
+    // useGroupMessages-hookki vastaa keskustelun viestien hakemisesta sekä niiden lähettämisestä, muokkaamisesta ja poistamisesta.
+    // Hookki kuuntelee myös Socket.IO-tapahtumia, joiden avulla keskustelun viestit päivittyvätreaaliaikaisesti ilman sivun uudelleenlataamista.
     const {messages, loading, error, createMessage, deleteMessage, updateMessage } = useGroupMessages(groupId);
     const [content, setContent] = useState('');
     const [editingMessageId, setEditingMessageId] = useState(null);
@@ -90,6 +92,15 @@ function GroupChat({ groupId, user, members, group}) {
                     <div className="card shadow-sm">
                         <div className="card-header">Ryhmäkeskustelu</div>
                         <div className="card-body" style={{ height: '60vh', overflowY: 'auto' }}>
+                            {/* 
+                            Näytetään messages-statessa olevat viestit.
+
+                            useGroupMessages-hookki päivittää tätä statea
+                            automaattisesti Socket.IO-tapahtumien perusteella.
+
+                            React renderöi muuttuneet viestit uudelleen
+                            ilman koko sivun päivittämistä.
+                            */}
                             {messages.map((message) => (
                                 <div key={message.id} className="card mb-3">
                                     <div className="card-body">
