@@ -9,17 +9,53 @@ export default function useGroupMessages(groupId) {
     const [error, setError] = useState(null);
 
     useEffect(() => {
+        // Haetaan keskustelun aikaisemmat viestit
         loadMessages();
+
+        // Ilmoitetaan backendille, että käyttäjä haluaa liittyä tämän ryhmän keskusteluhuoneeseen.
+        // Backend vastaanottaa 'join-group'-tapahtuman ja lisää socket-yhteyden oikeaan huoneeseen.
         socket.emit('join-group', groupId);
+
+        // ==========================================
+        // UUDEN VIESTIN VASTAANOTTAMINEN
+        // ==========================================
+
+        // Kuunnellaan backendin lähettämää 'new-message'-tapahtumaa.
+        // Kun joku lähettää ryhmään uuden viestin, backend lähettää viestin kaikille huoneeseen liittyneille.
+        // Päivitetään Reactin messages-state lisäämällä uusi viesti aikaisempien viestien perään.
         socket.on('new-message', message => {
             setMessages(current=> [...current, message]);
         });
+
+        // ==========================================
+        // VIESTIN POISTAMINEN
+        // ==========================================
+
+        // Kuunnellaan 'message-deleted'-tapahtumaa.
+        // Backend lähettää poistettavan viestin tunnuksen.
+        // Reactin messages-statesta poistetaan viesti, jonka ID vastaa backendin lähettämää tunnusta.
         socket.on('message-deleted', messageId => {
             setMessages(current => current.filter( message => message.id !== Number(messageId)));
         });
+
+        // ==========================================
+        // VIESTIN MUOKKAAMINEN
+        // ==========================================
+
+        // Kuunnellaan 'message-updated'-tapahtumaa.
+        // Backend lähettää päivitetyn viestiobjektin.
+        // Etsitään messages-statesta oikea viesti sen ID:n perusteella ja päivitetään sen tiedot.
+        // ...message säilyttää vanhat tiedot, kuten usernamen, jos niitä ei ole mukana päivitetyssä viestiobjektissa.
         socket.on('message-updated', updatedMessage => {
         setMessages(current => current.map(message => message.id === updatedMessage.id ? { ...message, ...updatedMessage } : message));
         });
+
+        // ==========================================
+        // KUUNTELIJOIDEN SIIVOAMINEN
+        // ==========================================
+
+        // Kun komponentti poistuu käytöstä tai groupId muuttuu, poistetaan tähän hookkiin liittyvät tapahtumakuuntelijat.
+        // Näin vältetään tilanne, jossa sama tapahtuma käsitellään useita kertoja.
         return () => {
             socket.off('new-message');
             socket.off('message-deleted');
